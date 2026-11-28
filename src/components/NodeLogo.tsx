@@ -1,5 +1,5 @@
 // The "Dynamic Node" — two parallel lines connected by a central node
-// Bottom line = invoice (asset), Top line = capital (liquidity), Node = Factor
+// Bottom line = invoice (asset), Top line = financing, Node = the platform
 export default function NodeLogo({ size = 96 }: { size?: number }) {
   const w = size;
   const h = size * 0.55;
