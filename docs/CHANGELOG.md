@@ -4,6 +4,14 @@ Un bloque por fecha, lo más nuevo arriba. Cada entrada: qué se hizo, por qué,
 
 ## 2026-11-28
 
+### fix(preregistro, home): correcciones de la revisión y el QA (tema `landing-preregistro`)
+
+- **Qué:** (módulo `frontend`) Repetir un botón con la misma ancla (`#preregistro-<perfil>`) ahora preselecciona y baja al formulario (se escucha el clic, no solo `hashchange`). El límite de intentos usa solo `cf-connecting-ip` (el resto de encabezados los escribe el cliente) y no cuenta los errores de forma. El RUT se envía normalizado `cuerpo-DV` y se rechaza con más de un guion, como en ms-core; teléfono de 20 caracteres como máximo. Se leen los dos formatos de 400 de ms-core (`campos` y `errors[].field`). Foco al primer campo con error o al título del éxito; `aria-describedby` en selectores y casilla; contraste de las notas subido a 60 %. El aviso de privacidad del consentimiento se abre en otra pestaña para no perder lo escrito. Textos: verificación de "empresas y financieras" (no de brokers), las facturas las ven financieras, ejecutivas y brokers, la valoración filtra pero no ordena, Comunidad sin "contactos de negocio" (el botón Contactar es de una ola posterior). `.env.example` con las dos variables.
+- **Por qué:** hallazgos del revisor y del QA E2E (R2) del 2026-11-28.
+- **Ruteo:** el revisor creyó que `/privacidad` caería en el login; en producción `www.flowis.cl/*` ya llega a la landing (verificado). La ruta se versiona en `proyectos-infra` (`seis-landing-www`).
+- **Pruebas:** `tsc`, `eslint` y `next build` en verde.
+- **Commits:** `053e361`, `3b1cd7d`, `5c3fccf`.
+
 ### feat(home): reescribir el home con la marca Flowis y agregar el preregistro (tema `landing-preregistro`)
 
 - **Qué:** (módulo `frontend`) Marca en una sola constante (`src/config/marca.ts`: Flowis, SEIS SpA). Home nuevo: hero, cómo funciona (publicas → recibes ofertas → eliges y conversas → cierran directamente; Flowis no mueve dinero), "No todo es la tasa" (valoración mutua), para empresas / para financieras y ejecutivas, confianza, Comunidad, preguntas frecuentes, preregistro y pie con SEIS SpA. Se eliminan la sección de mercado (material de pitch), las cifras sin fuente y las promesas que no son del producto (capital en la cuenta, liquidez en 24 h, análisis de riesgo, "inversionistas"). Formulario de preregistro (perfil, nombre, correo, teléfono, organización, RUT, región, volumen, consentimiento) con Server Action que reenvía a ms-core `POST /internal/preregistro` con `x-landing-token`; campo trampa, límite de 5 intentos por IP cada 10 min, utm desde el Referer. Los botones `#preregistro-<perfil>` preseleccionan el perfil. Página `/privacidad` (borrador para revisión legal). Metadata en español con Open Graph.
