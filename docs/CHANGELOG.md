@@ -1,0 +1,13 @@
+# Changelog — factor-landing
+
+Un bloque por fecha, lo más nuevo arriba. Cada entrada: qué se hizo, por qué, impacto o notas de despliegue y commits.
+
+## 2026-11-28
+
+### feat(home): reescribir el home con la marca Flowis y agregar el preregistro (tema `landing-preregistro`)
+
+- **Qué:** (módulo `frontend`) Marca en una sola constante (`src/config/marca.ts`: Flowis, SEIS SpA). Home nuevo: hero, cómo funciona (publicas → recibes ofertas → eliges y conversas → cierran directamente; Flowis no mueve dinero), "No todo es la tasa" (valoración mutua), para empresas / para financieras y ejecutivas, confianza, Comunidad, preguntas frecuentes, preregistro y pie con SEIS SpA. Se eliminan la sección de mercado (material de pitch), las cifras sin fuente y las promesas que no son del producto (capital en la cuenta, liquidez en 24 h, análisis de riesgo, "inversionistas"). Formulario de preregistro (perfil, nombre, correo, teléfono, organización, RUT, región, volumen, consentimiento) con Server Action que reenvía a ms-core `POST /internal/preregistro` con `x-landing-token`; campo trampa, límite de 5 intentos por IP cada 10 min, utm desde el Referer. Los botones `#preregistro-<perfil>` preseleccionan el perfil. Página `/privacidad` (borrador para revisión legal). Metadata en español con Open Graph.
+- **Por qué:** la landing describía otro producto y la lista de espera no guardaba nada. Decisión del owner (2026-11-28): preregistro de un mes, sin precios. Spec `SEIS_APP/docs/superpowers/specs/2026-11-28-landing-preregistro-design.md`.
+- **Impacto / despliegue:** variables nuevas en el recurso de la landing en Coolify: `MS_CORE_URL` (p. ej. `http://ms_core:3001`, red `flowyfact-net`) y `LANDING_SERVICE_TOKEN` (el mismo valor que ms-core lee de Vault). Sin ellas el formulario muestra un error genérico y no guarda. Desplegar después de ms-core. Revisar `/privacidad` y `MARCA.correoContacto` antes de publicar.
+- **Pruebas:** `tsc`, `eslint` y `next build` en verde. Prueba local con ms-core simulado: preselección por ancla, errores de RUT y consentimiento sin llamar a ms-core, perfil y datos conservados tras un error, envío válido con token, correo en minúsculas y utm; vista a 375 px sin desborde horizontal.
+- **Commits:** ver `git log` de `feature/preregistro-landing`.
