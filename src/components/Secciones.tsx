@@ -31,7 +31,7 @@ export function Valoraciones() {
         tarjetas={[
           { titulo: "De ida y vuelta", texto: "La empresa valora a la ejecutiva y la ejecutiva a la empresa, con estrellas y etiquetas simples." },
           { titulo: "Solo quien negoció", texto: "Valoran únicamente las dos partes que conversaron y cerraron el contacto. Nadie más puede opinar." },
-          { titulo: "Para elegir mejor", texto: "Si lo prefieres, filtra las ofertas para ver primero a las ejecutivas mejor valoradas." },
+          { titulo: "Para elegir mejor", texto: "Si lo prefieres, filtra las ofertas para ver solo las de ejecutivas bien valoradas. La valoración no cambia el orden de las ofertas." },
         ]}
       />
     </section>
@@ -45,8 +45,8 @@ export function Confianza() {
       <Rejilla
         columnas={2}
         tarjetas={[
-          { titulo: "Organizaciones verificadas", texto: "Revisamos a cada empresa, financiera y broker antes de que pueda operar en la plataforma." },
-          { titulo: "Facturas solo para quienes financian", texto: "Tus facturas las ven únicamente financieras y ejecutivas habilitadas. No son públicas." },
+          { titulo: "Empresas y financieras verificadas", texto: `Revisamos a cada empresa y financiera que se suma a ${MARCA.nombre}, y solo puedes publicar facturas emitidas por tu propia empresa.` },
+          { titulo: "Facturas solo para quienes financian", texto: "Tus facturas las ven solo quienes financian en la plataforma: financieras, sus ejecutivas y brokers. No son públicas." },
           { titulo: "Contacto cuando tú decides", texto: "Ves las ofertas y decides a quién contactar. Hasta entonces, tus datos de contacto no se comparten." },
           { titulo: "Datos protegidos", texto: "Tratamos tus datos personales conforme a la Ley 19.628 sobre protección de la vida privada." },
         ]}
@@ -72,8 +72,8 @@ export function Comunidad() {
           Una red de empresas que se conocen.
         </h2>
         <p className="max-w-2xl mx-auto" style={{ color: "var(--ink-muted)", lineHeight: 1.75 }}>
-          En la Comunidad de {MARCA.nombre}, empresas, financieras y ejecutivas publican sus novedades, se siguen y
-          hacen contactos de negocio.
+          En la Comunidad de {MARCA.nombre}, empresas, financieras y ejecutivas publican sus novedades y se siguen
+          para estar al tanto de lo que hace cada una.
         </p>
       </div>
     </section>
@@ -91,7 +91,7 @@ const preguntas: { p: string; r: React.ReactNode }[] = [
   },
   {
     p: "¿Quién puede ver mis facturas?",
-    r: "Solo financieras y ejecutivas habilitadas en la plataforma. Tus facturas no son públicas y tus datos de contacto se comparten solo cuando decides conversar.",
+    r: "Solo quienes financian en la plataforma: financieras, sus ejecutivas y brokers. Tus facturas no son públicas y tus datos de contacto se comparten solo cuando decides conversar.",
   },
   {
     p: "¿Cuánto cuesta?",

@@ -20,7 +20,7 @@ const audiences = [
     id: "financieras",
     tag: "Para financieras y ejecutivas",
     headline: "Empresas que buscan\nfinanciamiento, en un lugar.",
-    body: "Trabajes en una financiera o como broker independiente, accede a facturas de empresas verificadas, cotiza y conversa con el cliente sin salir de la plataforma.",
+    body: "Trabajes en una financiera o como broker independiente, accede a facturas de empresas que buscan financiamiento, cotiza y conversa con el cliente sin salir de la plataforma.",
     features: [
       "Facturas con el emisor verificado",
       "Cotiza un lote completo en una sola oferta",

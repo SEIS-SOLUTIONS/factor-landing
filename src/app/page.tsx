@@ -49,7 +49,7 @@ export default function Home() {
           </a>
         </div>
 
-        <p className="animate-fade-up delay-700 mt-6 text-xs" style={{ color: "rgba(255,255,255,0.45)" }}>
+        <p className="animate-fade-up delay-700 mt-6 text-xs" style={{ color: "rgba(255,255,255,0.6)" }}>
           Estamos preparando la apertura: quienes se preregistran entran primero.
         </p>
       </section>
