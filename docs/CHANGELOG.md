@@ -9,8 +9,9 @@ Un bloque por fecha, lo más nuevo arriba. Cada entrada: qué se hizo, por qué,
 - **Qué:** (módulo `frontend`) Repetir un botón con la misma ancla (`#preregistro-<perfil>`) ahora preselecciona y baja al formulario (se escucha el clic, no solo `hashchange`). El límite de intentos usa solo `cf-connecting-ip` (el resto de encabezados los escribe el cliente) y no cuenta los errores de forma. El RUT se envía normalizado `cuerpo-DV` y se rechaza con más de un guion, como en ms-core; teléfono de 20 caracteres como máximo. Se leen los dos formatos de 400 de ms-core (`campos` y `errors[].field`). Foco al primer campo con error o al título del éxito; `aria-describedby` en selectores y casilla; contraste de las notas subido a 60 %. El aviso de privacidad del consentimiento se abre en otra pestaña para no perder lo escrito. Textos: verificación de "empresas y financieras" (no de brokers), las facturas las ven financieras, ejecutivas y brokers, la valoración filtra pero no ordena, Comunidad sin "contactos de negocio" (el botón Contactar es de una ola posterior). `.env.example` con las dos variables.
 - **Por qué:** hallazgos del revisor y del QA E2E (R2) del 2026-11-28.
 - **Ruteo:** el revisor creyó que `/privacidad` caería en el login; en producción `www.flowis.cl/*` ya llega a la landing (verificado). La ruta se versiona en `proyectos-infra` (`seis-landing-www`).
-- **Pruebas:** `tsc`, `eslint` y `next build` en verde.
-- **Commits:** `053e361`, `3b1cd7d`, `5c3fccf`.
+- **Después del QA (observaciones O2 y O3):** el campo con error se centra en pantalla (antes quedaba bajo el header fijo); los mensajes de RUT y teléfono describen el formato y el largo esperados. Se repone el `hashchange` junto al clic, para que un ancla nueva sin recarga (atrás/adelante) también preseleccione el perfil.
+- **Pruebas:** `tsc`, `eslint` y `next build` en verde; segunda pasada de QA E2E en verde. Lo agregado después se comprobó en el navegador: foco y etiqueta visibles bajo el header, ancla nueva sin recarga y clic repetido.
+- **Commits:** `053e361`, `3b1cd7d`, `5c3fccf`, `6632342`.
 
 ### feat(home): reescribir el home con la marca Flowis y agregar el preregistro (tema `landing-preregistro`)
 
