@@ -54,10 +54,14 @@ export default function PreregistroForm() {
     };
     // El ancla con que se llegó a la página se procesa fuera del render (no hay window durante el prerender).
     const inicial = window.setTimeout(() => elegir(window.location.hash), 0);
+    // El hash también cambia sin clic (atrás/adelante, URL editada): se sigue escuchando.
+    const alCambiarHash = () => elegir(window.location.hash);
     document.addEventListener("click", alClic);
+    window.addEventListener("hashchange", alCambiarHash);
     return () => {
       window.clearTimeout(inicial);
       document.removeEventListener("click", alClic);
+      window.removeEventListener("hashchange", alCambiarHash);
     };
   }, []);
 
@@ -65,8 +69,12 @@ export default function PreregistroForm() {
   useEffect(() => {
     if (estado.estado === "ok") tituloExito.current?.focus();
     if (estado.estado === "error") {
-      const primero = formulario.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
-      (primero ?? formulario.current?.querySelector<HTMLElement>("#pr-aviso"))?.focus();
+      const destino =
+        formulario.current?.querySelector<HTMLElement>('[aria-invalid="true"]') ??
+        formulario.current?.querySelector<HTMLElement>("#pr-aviso");
+      // Se centra a mano: el desplazamiento propio de focus() dejaba el campo bajo el header fijo o fuera de la vista.
+      destino?.focus({ preventScroll: true });
+      destino?.scrollIntoView({ block: "center" });
     }
   }, [estado]);
 
@@ -114,7 +122,7 @@ export default function PreregistroForm() {
         onChange={cambiar(k)}
         aria-invalid={!!error(k)}
         aria-describedby={error(k) ? `pr-${k}-error` : undefined}
-        className="px-4 py-3 rounded-xl text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]"
+        className="scroll-mt-32 px-4 py-3 rounded-xl text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]"
         style={estiloCampo(!!error(k))}
         {...props}
       />
@@ -138,7 +146,7 @@ export default function PreregistroForm() {
         onChange={cambiar(k)}
         aria-invalid={!!error(k)}
         aria-describedby={error(k) ? `pr-${k}-error` : undefined}
-        className="px-4 py-3 rounded-xl text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]"
+        className="scroll-mt-32 px-4 py-3 rounded-xl text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]"
         style={estiloCampo(!!error(k))}
       >
         <option value="" style={{ color: "#000" }}>
@@ -228,7 +236,7 @@ export default function PreregistroForm() {
             onChange={(e) => setAcepta(e.target.checked)}
             aria-invalid={!!error("consentimiento")}
             aria-describedby={error("consentimiento") ? "pr-consentimiento-error" : undefined}
-            className="mt-1 accent-[var(--teal)]"
+            className="scroll-mt-32 mt-1 accent-[var(--teal)]"
           />
           <span>
             Autorizo a {MARCA.razonSocial} a usar estos datos para contactarme sobre {MARCA.nombre}. Puedo pedir que
