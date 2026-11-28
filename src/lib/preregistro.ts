@@ -142,13 +142,18 @@ const texto = (fd: FormData, k: string): string | null => {
 };
 
 const CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const TELEFONO = /^\+?[\d\s()-]{8,20}$/;
+/** Largo total 8 a 20, igual que ms-core y la columna `telefono`. */
+const TELEFONO = /^(?=.{8,20}$)\+?[\d\s()-]+$/;
 
-/** Dígito verificador módulo 11 (la misma regla que ms-core). */
-export function rutValido(rut: string): boolean {
-  const limpio = rut.replace(/[.\s-]/g, "").toUpperCase();
-  if (!/^\d{7,8}[\dK]$/.test(limpio)) return false;
-  const cuerpo = limpio.slice(0, -1);
+/**
+ * RUT en formato `cuerpo-DV` (lo que guarda ms-core) o null si no es válido. Acepta puntos y un solo guion antes del
+ * dígito verificador; `7635-4771-K` no pasa, igual que en ms-core. Dígito verificador módulo 11.
+ */
+export function normalizarRut(rut: string): string | null {
+  const limpio = rut.replace(/[.\s]/g, "").toUpperCase();
+  const m = limpio.match(/^0*(\d{7,8})-?([\dK])$/);
+  if (!m) return null;
+  const [, cuerpo, dv] = m;
   let suma = 0;
   let factor = 2;
   for (let i = cuerpo.length - 1; i >= 0; i--) {
@@ -156,8 +161,8 @@ export function rutValido(rut: string): boolean {
     factor = factor === 7 ? 2 : factor + 1;
   }
   const resto = 11 - (suma % 11);
-  const dv = resto === 11 ? "0" : resto === 10 ? "K" : String(resto);
-  return dv === limpio.slice(-1);
+  const esperado = resto === 11 ? "0" : resto === 10 ? "K" : String(resto);
+  return esperado === dv && Number(cuerpo) > 0 ? `${cuerpo}-${dv}` : null;
 }
 
 /** Lee y valida la forma del formulario. Devuelve los datos listos para ms-core o los campos con error. */
@@ -170,7 +175,8 @@ export function leerPreregistro(
   const correo = texto(fd, "correo")?.toLowerCase() ?? null;
   const telefono = texto(fd, "telefono");
   const organizacion = texto(fd, "organizacion");
-  const rut = texto(fd, "rut");
+  const rutEscrito = texto(fd, "rut");
+  const rut = rutEscrito ? normalizarRut(rutEscrito) : null;
   const region = texto(fd, "region");
   const volumen = texto(fd, "volumen");
 
@@ -182,7 +188,7 @@ export function leerPreregistro(
   if (opcion && !opcion.organizacionOpcional && !organizacion)
     campos.organizacion = MENSAJES.organizacion;
   if (organizacion && organizacion.length > 160) campos.organizacion = MENSAJES.organizacion;
-  if (rut && !rutValido(rut)) campos.rut = MENSAJES.rut;
+  if (rutEscrito && !rut) campos.rut = MENSAJES.rut;
   if (region && !REGIONES.some((r) => r.codigo === region)) campos.region = MENSAJES.region;
   if (volumen && !VOLUMENES.some((v) => v.codigo === volumen)) campos.volumen = MENSAJES.volumen;
   if (fd.get("consentimiento") !== "si") campos.consentimiento = MENSAJES.consentimiento;

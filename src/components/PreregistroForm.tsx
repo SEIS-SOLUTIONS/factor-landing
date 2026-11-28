@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useEffect, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { preregistrar } from "@/app/acciones";
 import { MARCA } from "@/config/marca";
 import {
@@ -30,24 +30,45 @@ export default function PreregistroForm() {
   const [perfil, setPerfil] = useState<Perfil>("EMPRESA");
   const [valores, setValores] = useState<Valores>(VACIO);
   const [acepta, setAcepta] = useState(false);
+  const formulario = useRef<HTMLFormElement>(null);
+  const tituloExito = useRef<HTMLHeadingElement>(null);
 
   // Los botones del sitio enlazan a #preregistro-<perfil>: preseleccionan el perfil y bajan al formulario.
+  // Se escucha el clic (no solo `hashchange`): repetir un botón con la misma ancla no cambia el hash y antes no hacía nada.
   useEffect(() => {
-    const alCambiarAncla = () => {
-      const m = window.location.hash.match(/^#preregistro-(\w+)$/);
+    const elegir = (hash: string) => {
+      const m = hash.match(/^#preregistro-(\w+)$/);
       const elegido = m ? perfilPorAncla(m[1]) : null;
-      if (!elegido) return;
+      if (!elegido) return false;
       setPerfil(elegido);
       document.getElementById("preregistro")?.scrollIntoView({ behavior: "smooth" });
+      return true;
+    };
+    const alClic = (e: MouseEvent) => {
+      const enlace = (e.target as Element | null)?.closest?.('a[href^="#preregistro-"]');
+      const hash = enlace?.getAttribute("href");
+      if (hash && elegir(hash)) {
+        e.preventDefault();
+        history.replaceState(null, "", hash);
+      }
     };
     // El ancla con que se llegó a la página se procesa fuera del render (no hay window durante el prerender).
-    const inicial = window.setTimeout(alCambiarAncla, 0);
-    window.addEventListener("hashchange", alCambiarAncla);
+    const inicial = window.setTimeout(() => elegir(window.location.hash), 0);
+    document.addEventListener("click", alClic);
     return () => {
       window.clearTimeout(inicial);
-      window.removeEventListener("hashchange", alCambiarAncla);
+      document.removeEventListener("click", alClic);
     };
   }, []);
+
+  // Tras cada respuesta, el foco va adonde está la novedad: al título del éxito o al primer campo con error.
+  useEffect(() => {
+    if (estado.estado === "ok") tituloExito.current?.focus();
+    if (estado.estado === "error") {
+      const primero = formulario.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+      (primero ?? formulario.current?.querySelector<HTMLElement>("#pr-aviso"))?.focus();
+    }
+  }, [estado]);
 
   if (estado.estado === "ok") {
     return (
@@ -59,7 +80,7 @@ export default function PreregistroForm() {
         <div className="text-4xl mb-4 inline-block" style={{ color: "var(--teal)" }} aria-hidden>
           ◉
         </div>
-        <h3 className="text-white mb-2" style={{ fontWeight: 700, fontSize: "1.4rem" }}>
+        <h3 ref={tituloExito} tabIndex={-1} className="text-white mb-2 outline-none" style={{ fontWeight: 700, fontSize: "1.4rem" }}>
           ¡Listo! Ya estás en la lista.
         </h3>
         <p style={{ color: "var(--ink-muted)", lineHeight: 1.7 }}>
@@ -84,7 +105,7 @@ export default function PreregistroForm() {
     <div className="flex flex-col gap-1.5 text-left">
       <label htmlFor={`pr-${k}`} className="text-sm font-semibold text-white/80">
         {etiqueta}
-        {opcional && <span className="font-normal text-white/45"> (opcional)</span>}
+        {opcional && <span className="font-normal text-white/60"> (opcional)</span>}
       </label>
       <input
         id={`pr-${k}`}
@@ -108,7 +129,7 @@ export default function PreregistroForm() {
   const selector = (k: "region" | "volumen", etiqueta: string, lista: { codigo: string; nombre: string }[]) => (
     <div className="flex flex-col gap-1.5 text-left">
       <label htmlFor={`pr-${k}`} className="text-sm font-semibold text-white/80">
-        {etiqueta} <span className="font-normal text-white/45">(opcional)</span>
+        {etiqueta} <span className="font-normal text-white/60">(opcional)</span>
       </label>
       <select
         id={`pr-${k}`}
@@ -116,6 +137,7 @@ export default function PreregistroForm() {
         value={valores[k]}
         onChange={cambiar(k)}
         aria-invalid={!!error(k)}
+        aria-describedby={error(k) ? `pr-${k}-error` : undefined}
         className="px-4 py-3 rounded-xl text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]"
         style={estiloCampo(!!error(k))}
       >
@@ -129,7 +151,7 @@ export default function PreregistroForm() {
         ))}
       </select>
       {error(k) && (
-        <p className="text-xs" style={{ color: "#FF8A80" }}>
+        <p id={`pr-${k}-error`} className="text-xs" style={{ color: "#FF8A80" }}>
           {error(k)}
         </p>
       )}
@@ -145,6 +167,7 @@ export default function PreregistroForm() {
         const datos = new FormData(e.currentTarget);
         startTransition(() => enviar(datos));
       }}
+      ref={formulario}
       noValidate
       className="glass relative rounded-3xl p-6 sm:p-10 flex flex-col gap-6">
       <fieldset className="flex flex-col gap-3">
@@ -204,24 +227,26 @@ export default function PreregistroForm() {
             checked={acepta}
             onChange={(e) => setAcepta(e.target.checked)}
             aria-invalid={!!error("consentimiento")}
+            aria-describedby={error("consentimiento") ? "pr-consentimiento-error" : undefined}
             className="mt-1 accent-[var(--teal)]"
           />
           <span>
             Autorizo a {MARCA.razonSocial} a usar estos datos para contactarme sobre {MARCA.nombre}. Puedo pedir que
             los eliminen cuando quiera.{" "}
-            <a href="/privacidad" className="underline" style={{ color: "var(--teal)" }}>
-              Cómo tratamos tus datos
+            {/* En otra pestaña: leer el aviso no debe borrar lo que la persona ya escribió. */}
+            <a href="/privacidad" target="_blank" rel="noopener" className="underline" style={{ color: "var(--teal)" }}>
+              Cómo tratamos tus datos (se abre en otra pestaña)
             </a>
           </span>
         </label>
         {error("consentimiento") && (
-          <p className="text-xs" style={{ color: "#FF8A80" }}>
+          <p id="pr-consentimiento-error" className="text-xs" style={{ color: "#FF8A80" }}>
             {error("consentimiento")}
           </p>
         )}
       </div>
 
-      <div aria-live="polite" className="text-sm text-left" style={{ color: "#FF8A80" }}>
+      <div id="pr-aviso" tabIndex={-1} aria-live="polite" className="text-sm text-left outline-none" style={{ color: "#FF8A80" }}>
         {estado.estado === "error" ? estado.mensaje : null}
       </div>
 
@@ -232,7 +257,7 @@ export default function PreregistroForm() {
       >
         {enviando ? "Enviando…" : "Quiero preregistrarme"}
       </button>
-      <p className="text-xs" style={{ color: "rgba(255,255,255,0.4)" }}>
+      <p className="text-xs" style={{ color: "rgba(255,255,255,0.6)" }}>
         Sin compromiso. Solo novedades de {MARCA.nombre} y acceso anticipado.
       </p>
     </form>

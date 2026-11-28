@@ -12,6 +12,24 @@ import {
 const ERROR_GENERAL =
   "No pudimos guardar tu preregistro. Prueba de nuevo en unos minutos.";
 
+/** Campos con error en un 400 de ms-core: el caso de uso responde `campos` y el ValidationPipe global `errors[].field`. */
+function camposDe400(cuerpo: unknown): string[] {
+  if (!cuerpo || typeof cuerpo !== "object") return [];
+  const c = cuerpo as {
+    campos?: unknown;
+    message?: { campos?: unknown };
+    errors?: unknown;
+  };
+  const lista = c.campos ?? c.message?.campos;
+  if (Array.isArray(lista)) return lista.filter((x): x is string => typeof x === "string");
+  if (Array.isArray(c.errors)) {
+    return c.errors
+      .map((e) => (e && typeof e === "object" ? (e as { field?: unknown }).field : undefined))
+      .filter((x): x is string => typeof x === "string");
+  }
+  return [];
+}
+
 /**
  * Corre en el servidor de la landing: el navegador nunca habla con ms-core. Reenvía a `POST /internal/preregistro`
  * por la red interna con el token propio de la landing. Nunca registra los datos de la persona.
@@ -24,16 +42,6 @@ export async function preregistrar(
   if (fd.get("sitio_web")) return { estado: "ok" };
 
   const h = await headers();
-  const ip =
-    h.get("cf-connecting-ip") ??
-    h.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    "sin-ip";
-  if (!permitirIntento(ip)) {
-    return {
-      estado: "error",
-      mensaje: "Recibimos varios intentos seguidos. Espera unos minutos y vuelve a probar.",
-    };
-  }
 
   // Los utm de la campaña vienen en la URL de la página, que el navegador manda como Referer.
   try {
@@ -46,9 +54,20 @@ export async function preregistrar(
     // Sin Referer o inválido: el preregistro sigue sin origen.
   }
 
+  // Los errores de forma se resuelven aquí y no cuentan para el límite: equivocarse no debe bloquear a nadie.
   const leido = leerPreregistro(fd);
   if ("campos" in leido) {
     return { estado: "error", mensaje: "Revisa los campos marcados.", campos: leido.campos };
+  }
+
+  // Solo la IP que pone Cloudflare: el resto de los encabezados los escribe el cliente. APISIX escucha solo detrás de
+  // cloudflared, así que este valor no se puede falsificar en producción. Sin él (en local) todos comparten el cupo.
+  const ip = h.get("cf-connecting-ip") ?? "sin-ip";
+  if (!permitirIntento(ip)) {
+    return {
+      estado: "error",
+      mensaje: "Recibimos varios intentos seguidos. Espera unos minutos y vuelve a probar.",
+    };
   }
 
   const base = process.env.MS_CORE_URL;
@@ -68,16 +87,15 @@ export async function preregistrar(
     });
     if (res.status === 202) return { estado: "ok" };
     if (res.status === 400) {
-      const cuerpo = (await res.json().catch(() => null)) as {
-        message?: { campos?: string[] } | string;
-        campos?: string[];
-      } | null;
-      const lista =
-        cuerpo?.campos ??
-        (typeof cuerpo?.message === "object" ? cuerpo.message.campos : undefined) ??
-        [];
       const campos: Partial<Record<Campo, string>> = {};
-      for (const c of lista) if (c in MENSAJES) campos[c as Campo] = MENSAJES[c as Campo];
+      for (const c of camposDe400(await res.json().catch(() => null))) {
+        if (c in MENSAJES) campos[c as Campo] = MENSAJES[c as Campo];
+      }
+      // Un 400 sin campos conocidos es un desajuste entre la landing y ms-core, no un error de la persona.
+      if (Object.keys(campos).length === 0) {
+        console.error("[preregistro] ms-core rechazó campos que la landing no conoce");
+        return { estado: "error", mensaje: ERROR_GENERAL };
+      }
       return { estado: "error", mensaje: "Revisa los campos marcados.", campos };
     }
     console.error(`[preregistro] ms-core respondió ${res.status}`);
