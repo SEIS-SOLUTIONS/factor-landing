@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Flowis · Factoring, un acuerdo en cinco escenas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0;font-family:'Inter',system-ui,sans-serif;background:#FFFFFF;color:#101322}
+a{color:#00695C}a:hover{color:#004D40}
+input,textarea,button{font:inherit}button{cursor:pointer}summary{cursor:pointer}
+.g{font-family:'Space Grotesk',sans-serif}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.97)}}
+@keyframes sl{from{opacity:0;transform:translateX(70px)}}
+@keyframes dr{from{opacity:0;transform:translateY(-90px) rotate(-12deg)}}
+@keyframes pp{0%{opacity:0;transform:scale(0)}70%{transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
+@keyframes dw{from{stroke-dashoffset:220}to{stroke-dashoffset:0}}
+@keyframes stp{from{opacity:0;transform:scale(2.6) rotate(-40deg)}to{opacity:1;transform:scale(1) rotate(-14deg)}}
+@keyframes dm{to{opacity:.4}}
+@keyframes rg{0%{box-shadow:0 0 0 0 rgba(0,191,165,.7)}100%{box-shadow:0 0 0 22px rgba(0,191,165,0)}}
+@keyframes pg{from{width:0}to{width:100%}}
+@keyframes tp{0%,60%,100%{opacity:.25}30%{opacity:1}}
+@keyframes hl{from{background-size:0 74%}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes rv{from{opacity:0;transform:translateY(70px)}}
+.in{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}.sl{animation:sl .6s cubic-bezier(.2,.8,.2,1) both}
+.dr{animation:dr .7s cubic-bezier(.2,.9,.3,1.2) both}.pp{animation:pp .5s ease-out both}
+.dw{stroke-dasharray:220;animation:dw 1.1s ease-in-out both}.stp{animation:stp .45s ease-out both}
+.dm{animation:dm .5s ease-out both}.rg{animation:rg 1.2s ease-out infinite}
+.pg{position:absolute;left:0;bottom:0;height:5px;background:#00BFA5;animation:pg 5s linear both}
+.tp{animation:tp 1.2s infinite}
+.hl{background:linear-gradient(#00BFA5,#00BFA5) no-repeat 0 70%/100% 74%;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:hl 1.1s .4s ease-out backwards}
+.mq{display:flex;width:max-content;animation:mq 30s linear infinite}
+.cd{box-shadow:8px 8px 0 #00BFA5;transition:transform .25s,box-shadow .25s}.cd:hover{transform:translate(-4px,-4px);box-shadow:14px 14px 0 #00BFA5}
+.ck{transition:background .25s,color .25s,transform .25s}.ck:hover{background:#00BFA5!important;color:#101322!important;transform:translateY(-6px)}.ck:hover span{color:#101322!important}
+.ar{display:inline-grid;place-items:center;transition:transform .25s}a:hover .ar{transform:rotate(-45deg)}
+@supports (animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 30%}}
+.mk{background:linear-gradient(#00BFA5,#00BFA5) no-repeat 0 70%/100% 74%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.up{position:relative;z-index:1}
+.tq{position:relative;flex:1 1 110px;display:flex}
+.tq input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tq span{flex:1;display:grid;place-items:center;min-height:46px;padding:0 14px;border:2px solid #101322;border-radius:12px;font-weight:700;font-size:14px;background:#FFFFFF;transition:background .2s,color .2s}
+.tq input:checked+span{background:#101322;color:#FFFFFF}
+.tq input:focus-visible+span{outline:3px solid #00BFA5;outline-offset:2px}
+.mv{display:none!important}
+.mn summary{cursor:pointer;list-style:none}.mn summary::-webkit-details-marker{display:none}
+@media (max-width:720px){.dk{display:none!important}.mv{display:block!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div id="arriba" style="width: 100%; box-sizing: border-box; overflow-x: hidden">
+
+<header style="position: relative; z-index: 20; max-width: 1160px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: space-between">
+<a href="WowHome.dc.html" class="g" style="font-weight: 700; font-size: 26px; color: #101322; text-decoration: none; letter-spacing: -0.03em">flowis</a>
+<nav class="dk" aria-label="Secciones" style="display: flex; gap: 26px; font-size: 14px; font-weight: 600">
+<a href="WowHome.dc.html" style="color: #4B5068; text-decoration: none">Inicio</a>
+<a href="#escenas" aria-current="page" style="color: #101322; text-decoration: none">Factoring</a>
+<a href="#incluye" style="color: #4B5068; text-decoration: none">Qué incluye</a>
+<a href="#preguntas" style="color: #4B5068; text-decoration: none">Preguntas</a>
+<a href="#contacto" style="color: #4B5068; text-decoration: none">Contáctanos</a>
+</nav>
+<div style="display: flex; gap: 8px; align-items: center">
+<details class="mv mn">
+<summary style="min-height: 44px; padding: 0 16px; display: flex; align-items: center; border: 2px solid #101322; border-radius: 999px; font-size: 14px; font-weight: 700; color: #101322">Menú</summary>
+<nav aria-label="Menú" style="position: absolute; left: 16px; right: 16px; top: calc(100% - 6px); z-index: 20; background: #FFFFFF; border: 2px solid #101322; border-radius: 20px; padding: 10px; display: flex; flex-direction: column; box-shadow: 6px 6px 0 #101322">
+<a href="WowHome.dc.html" style="padding: 14px 12px; font-weight: 700; color: #101322; text-decoration: none; border-radius: 12px">Inicio</a>
+<a href="#escenas" style="padding: 14px 12px; font-weight: 700; color: #101322; text-decoration: none; border-radius: 12px">Factoring: paso a paso</a>
+<a href="#incluye" style="padding: 14px 12px; font-weight: 700; color: #101322; text-decoration: none; border-radius: 12px">Qué incluye</a>
+<a href="#preguntas" style="padding: 14px 12px; font-weight: 700; color: #101322; text-decoration: none; border-radius: 12px">Preguntas</a>
+<a href="#contacto" style="padding: 14px 12px; font-weight: 700; color: #101322; text-decoration: none; border-radius: 12px">Contáctanos</a>
+</nav>
+</details>
+<a href="WowHome.dc.html" onClick="{{ irRegistro }}" style="background: #101322; color: #FFFFFF; padding: 14px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; text-decoration: none">Preregístrate</a>
+</div>
+</header>
+
+<section style="max-width: 1160px; margin: 0 auto; padding: clamp(16px, 4vw, 48px) 24px clamp(32px, 5vw, 56px); display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 14px; color: #4B5068"><a href="WowHome.dc.html">Inicio</a> / Factoring</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center">
+<div role="group" aria-label="Elige tu lado" style="display: inline-flex; gap: 4px; padding: 4px; border: 2px solid #101322; border-radius: 999px; background: #F3F5F9">
+<sc-if value="{{ esCliente }}" hint-placeholder-val="{{ true }}">
+<button type="button" aria-pressed="true" onClick="{{ verCliente }}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; font-weight: 700; font-size: 15px; cursor: pointer; background: #101322; color: #FFFFFF">Tengo facturas</button>
+<button type="button" aria-pressed="false" onClick="{{ verFinancia }}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; font-weight: 700; font-size: 15px; cursor: pointer; background: transparent; color: #101322">Financio facturas</button>
+</sc-if>
+<sc-if value="{{ esFinancia }}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-pressed="false" onClick="{{ verCliente }}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; font-weight: 700; font-size: 15px; cursor: pointer; background: transparent; color: #101322">Tengo facturas</button>
+<button type="button" aria-pressed="true" onClick="{{ verFinancia }}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; font-weight: 700; font-size: 15px; cursor: pointer; background: #101322; color: #FFFFFF">Financio facturas</button>
+</sc-if>
+</div>
+<span class="dk" style="font-size: 14px; font-weight: 600; color: #4B5068">{{ t.guia }}</span>
+</div>
+<h1 class="g" style="margin: 0; font-size: clamp(50px, 10vw, 140px); line-height: 0.92; letter-spacing: -0.05em; font-weight: 700"><span class="up">{{ t.h1a }}</span> <span class="hl" style="padding: 0 0.1em">{{ t.h1b }}</span></h1>
+<p style="margin: 0; max-width: 600px; font-size: 19px; line-height: 1.55; color: #4B5068">{{ t.sub }}</p>
+</section>
+
+<section id="escenas" style="max-width: 1160px; margin: 0 auto; padding: 0 24px clamp(56px, 9vw, 110px); display: flex; flex-direction: column; gap: 18px">
+<div role="group" aria-label="Escenas del acuerdo" style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px">
+<sc-for list="{{ pasos }}" as="p" hint-placeholder-count="5">
+<sc-if value="{{ p.activo }}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-pressed="true" onClick="{{ p.ir }}" style="position: relative; overflow: hidden; flex: 1 0 auto; min-height: 52px; padding: 12px 18px; border-radius: 14px; border: 2px solid #101322; background: #101322; color: #FFFFFF; font-weight: 700; text-align: left; white-space: nowrap"><span style="color: #7CF5E0; margin-right: 8px">{{ p.n }}</span>{{ p.t }}
+<sc-if value="{{ p.barra }}" hint-placeholder-val="{{ false }}"><span class="pg" aria-hidden="true"></span></sc-if>
+<sc-if value="{{ p.fija }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; background: #00BFA5"></span></sc-if>
+</button>
+</sc-if>
+<sc-if value="{{ p.inactivo }}" hint-placeholder-val="{{ true }}">
+<button type="button" aria-pressed="false" onClick="{{ p.ir }}" style="flex: 1 0 auto; min-height: 52px; padding: 12px 18px; border-radius: 14px; border: 2px solid #101322; background: #FFFFFF; color: #101322; font-weight: 700; text-align: left; white-space: nowrap"><span style="color: #00695C; margin-right: 8px">{{ p.n }}</span>{{ p.t }}</button>
+</sc-if>
+</sc-for>
+</div>
+
+<div class="cd" style="border: 2px solid #101322; border-radius: 32px; background: #F3F5F9; padding: clamp(20px, 4vw, 44px)">
+
+<sc-if value="{{ c0 }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 48px); align-items: center; min-height: 400px">
+<div class="in" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 class="g" style="margin: 0; font-size: clamp(30px, 4.2vw, 52px); line-height: 1; letter-spacing: -0.035em; font-weight: 700">Publicas tus facturas</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4B5068">Subes una factura o un lote completo. Revisamos que el emisor sea tu empresa.</p>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; position: relative; height: 340px">
+<div class="dr" style="position: absolute; left: 6%; top: 34px; width: 46%; height: 210px; background: #FFFFFF; border: 2px solid #101322; border-radius: 14px; transform: rotate(-7deg); animation-delay: .1s"></div>
+<div class="dr" style="position: absolute; left: 22%; top: 20px; width: 46%; height: 210px; background: #FFFFFF; border: 2px solid #101322; border-radius: 14px; transform: rotate(3deg); animation-delay: .35s"></div>
+<div class="dr" style="position: absolute; left: 40%; top: 30px; width: 50%; height: 220px; box-sizing: border-box; background: #FFFFFF; border: 2px solid #101322; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; transform: rotate(-2deg); animation-delay: .6s">
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #00695C">FACTURA</span>
+<span style="height: 8px; width: 88%; background: #D9DDE8; border-radius: 4px"></span>
+<span style="height: 8px; width: 64%; background: #D9DDE8; border-radius: 4px"></span>
+<span style="height: 8px; width: 76%; background: #D9DDE8; border-radius: 4px"></span>
+<strong class="g" style="margin-top: auto; font-size: 22px">$4.600.000</strong>
+</div>
+<div class="pp" style="position: absolute; left: 8%; bottom: 14px; background: #101322; color: #FFFFFF; border-radius: 999px; padding: 14px 22px; font-weight: 700; animation-delay: 1.4s">Lote publicado · 4 facturas · $18.400.000</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ c1 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 48px); align-items: center; min-height: 400px">
+<div class="in" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 class="g" style="margin: 0; font-size: clamp(30px, 4.2vw, 52px); line-height: 1; letter-spacing: -0.035em; font-weight: 700">Muchas financieras te ofertan</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4B5068">Las ofertas llegan solas. Cada una muestra cuánto recibes y qué facturas cubre.</p>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div class="sl" style="background: #FFFFFF; border: 2px solid #101322; border-radius: 16px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; animation-delay: .2s"><div><strong>Oferta A · lote completo</strong><div style="font-size: 13px; color: #4B5068">Cubre 4 de 4 facturas</div></div><div style="text-align: right"><strong class="g" style="font-size: 20px">$18.216.000</strong><div style="font-size: 13px; font-weight: 700; color: #00695C">Recibes 99 %</div></div></div>
+<div class="sl" style="background: #FFFFFF; border: 2px solid #101322; border-radius: 16px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; animation-delay: .9s"><div><strong>Oferta B · parcial</strong><div style="font-size: 13px; color: #4B5068">Cubre 3 de 4 facturas</div></div><div style="text-align: right"><strong class="g" style="font-size: 20px">$13.691.100</strong><div style="font-size: 13px; font-weight: 700; color: #00695C">Recibes 97,1 %</div></div></div>
+<div class="sl" style="background: #FFFFFF; border: 2px solid #101322; border-radius: 16px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; animation-delay: 1.6s"><div><strong>Oferta C · lote completo</strong><div style="font-size: 13px; color: #4B5068">Cubre 4 de 4 facturas</div></div><div style="text-align: right"><strong class="g" style="font-size: 20px">$17.627.200</strong><div style="font-size: 13px; font-weight: 700; color: #00695C">Recibes 95,8 %</div></div></div>
+<span style="font-size: 12px; color: #4B5068">Ejemplo ilustrativo.</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ c2 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 48px); align-items: center; min-height: 400px">
+<div class="in" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 class="g" style="margin: 0; font-size: clamp(30px, 4.2vw, 52px); line-height: 1; letter-spacing: -0.035em; font-weight: 700">Eliges la que te conviene</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4B5068">Comparas por el líquido y por la valoración de la atención. Puedes pedir mejoras antes de elegir.</p>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div class="rg" style="background: #00BFA5; border: 2px solid #101322; border-radius: 16px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><div><strong>Oferta A · lote completo</strong><div style="font-size: 13px">Cubre 4 de 4 facturas</div></div><div style="display: flex; align-items: center; gap: 12px"><strong class="g" style="font-size: 20px">$18.216.000</strong><span class="pp" style="background: #101322; color: #FFFFFF; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 700; animation-delay: .8s">Elegida</span></div></div>
+<div class="dm" style="background: #FFFFFF; border: 2px solid #101322; border-radius: 16px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; animation-delay: .8s"><div><strong>Oferta B · parcial</strong><div style="font-size: 13px; color: #4B5068">Cubre 3 de 4 facturas</div></div><strong class="g" style="font-size: 20px">$13.691.100</strong></div>
+<div class="dm" style="background: #FFFFFF; border: 2px solid #101322; border-radius: 16px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; animation-delay: .8s"><div><strong>Oferta C · lote completo</strong><div style="font-size: 13px; color: #4B5068">Cubre 4 de 4 facturas</div></div><strong class="g" style="font-size: 20px">$17.627.200</strong></div>
+<span class="in" style="font-size: 13px; font-weight: 600; animation-delay: 1.3s">Ahora ves quién hizo la oferta y se abre el chat.</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ c3 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 48px); align-items: center; min-height: 400px">
+<div class="in" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 class="g" style="margin: 0; font-size: clamp(30px, 4.2vw, 52px); line-height: 1; letter-spacing: -0.035em; font-weight: 700">Conversas con el ejecutivo comercial</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4B5068">Se abre el chat con el ejecutivo comercial de la financiera que elegiste. Las dudas se resuelven ahí, sin llamadas en frío.</p>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<p class="in" style="margin: 0; align-self: flex-start; max-width: 85%; background: #FFFFFF; border: 2px solid #101322; border-radius: 18px 18px 18px 4px; padding: 12px 16px; line-height: 1.45; animation-delay: .2s">¡Hola! Gracias por elegir nuestra oferta. ¿Seguimos por aquí?</p>
+<p class="in" style="margin: 0; align-self: flex-end; max-width: 85%; background: #101322; color: #FFFFFF; border-radius: 18px 18px 4px 18px; padding: 12px 16px; line-height: 1.45; animation-delay: 1.3s">Sí. ¿Qué necesitas de mi parte?</p>
+<p class="in" style="margin: 0; align-self: flex-start; max-width: 85%; background: #00BFA5; border: 2px solid #101322; border-radius: 18px 18px 18px 4px; padding: 12px 16px; line-height: 1.45; font-weight: 600; animation-delay: 2.4s">Confirmemos los datos y coordinamos el cierre.</p>
+<div class="in" aria-hidden="true" style="align-self: flex-end; display: flex; gap: 6px; background: #101322; border-radius: 18px; padding: 14px 16px; animation-delay: 3.2s"><span class="tp" style="width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF"></span><span class="tp" style="width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF; animation-delay: .2s"></span><span class="tp" style="width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF; animation-delay: .4s"></span></div>
+<span style="font-size: 12px; color: #4B5068">Conversación de ejemplo.</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ f0 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 48px); align-items: center; min-height: 400px">
+<div class="in" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 class="g" style="margin: 0; font-size: clamp(30px, 4.2vw, 52px); line-height: 1; letter-spacing: -0.035em; font-weight: 700">Encuentras lotes publicados</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4B5068">Ves los lotes disponibles: cuántas facturas traen y por cuánto. No sales a buscar clientes.</p>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div class="sl" style="background: #FFFFFF; border: 2px solid #101322; border-radius: 16px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; animation-delay: .2s"><div><strong>Lote de 4 facturas</strong><div style="font-size: 13px; color: #4B5068">Publicado hoy</div></div><div style="display: flex; align-items: center; gap: 12px"><span class="pp" style="background: #FF5A36; color: #101322; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; animation-delay: 1.9s">Nuevo</span><strong class="g" style="font-size: 20px">$18.400.000</strong></div></div>
+<div class="sl" style="background: #FFFFFF; border: 2px solid #101322; border-radius: 16px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; animation-delay: .8s"><div><strong>Lote de 2 facturas</strong><div style="font-size: 13px; color: #4B5068">Publicado ayer</div></div><div style="display: flex; align-items: center; gap: 12px"><strong class="g" style="font-size: 20px">$6.250.000</strong></div></div>
+<div class="sl" style="background: #FFFFFF; border: 2px solid #101322; border-radius: 16px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; animation-delay: 1.4s"><div><strong>Lote de 7 facturas</strong><div style="font-size: 13px; color: #4B5068">Publicado esta semana</div></div><div style="display: flex; align-items: center; gap: 12px"><strong class="g" style="font-size: 20px">$31.900.000</strong></div></div>
+<span style="font-size: 12px; color: #4B5068">Ejemplo ilustrativo.</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ f1 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 48px); align-items: center; min-height: 400px">
+<div class="in" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 class="g" style="margin: 0; font-size: clamp(30px, 4.2vw, 52px); line-height: 1; letter-spacing: -0.035em; font-weight: 700">Evalúas y eliges qué tomar</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4B5068">Abres el lote, revisas las facturas y marcas las que puedes financiar: todas o solo una parte.</p>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div class="in" style="background: #FFFFFF; border: 2px solid #101322; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #00695C">LOTE DE 4 FACTURAS</span>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #C9CEDD; padding-top: 10px"><span>Factura 1</span><span style="display: flex; align-items: center; gap: 12px"><strong class="g">$4.600.000</strong><svg class="pp" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="animation-delay: .5s"><circle cx="12" cy="12" r="12" fill="#00BFA5"/><path d="M7 12.5l3.5 3.5 6.5-7.5" fill="none" stroke="#101322" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #C9CEDD; padding-top: 10px"><span>Factura 2</span><span style="display: flex; align-items: center; gap: 12px"><strong class="g">$5.200.000</strong><svg class="pp" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="animation-delay: .9s"><circle cx="12" cy="12" r="12" fill="#00BFA5"/><path d="M7 12.5l3.5 3.5 6.5-7.5" fill="none" stroke="#101322" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #C9CEDD; padding-top: 10px"><span>Factura 3</span><span style="display: flex; align-items: center; gap: 12px"><strong class="g">$3.900.000</strong><svg class="pp" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="animation-delay: 1.3s"><circle cx="12" cy="12" r="12" fill="#00BFA5"/><path d="M7 12.5l3.5 3.5 6.5-7.5" fill="none" stroke="#101322" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #C9CEDD; padding-top: 10px"><span>Factura 4</span><span style="display: flex; align-items: center; gap: 12px"><strong class="g">$4.700.000</strong><svg class="pp" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="animation-delay: 1.7s"><circle cx="12" cy="12" r="12" fill="#00BFA5"/><path d="M7 12.5l3.5 3.5 6.5-7.5" fill="none" stroke="#101322" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+</div>
+<div class="pp" style="align-self: flex-start; background: #101322; color: #FFFFFF; border-radius: 999px; padding: 12px 20px; font-weight: 700; animation-delay: 2.3s">4 de 4 seleccionadas · $18.400.000</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ f2 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 48px); align-items: center; min-height: 400px">
+<div class="in" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 class="g" style="margin: 0; font-size: clamp(30px, 4.2vw, 52px); line-height: 1; letter-spacing: -0.035em; font-weight: 700">Envías una sola oferta</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4B5068">Cotizas juntas las facturas que elegiste. El cliente ve cuánto recibe y compara tu oferta con las demás.</p>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div class="in" style="background: #FFFFFF; border: 2px solid #101322; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px; animation-delay: .2s">
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #00695C">TU OFERTA</span>
+<strong>Lote completo · 4 de 4 facturas</strong>
+<strong class="g" style="font-size: clamp(30px, 4vw, 44px); line-height: 1">$18.216.000</strong>
+<span style="font-size: 14px; font-weight: 700; color: #00695C">El cliente recibe 99 %</span>
+<span class="pp" style="align-self: flex-start; background: #00BFA5; color: #101322; border: 2px solid #101322; border-radius: 999px; padding: 10px 18px; font-weight: 700; animation-delay: 1.3s">Oferta enviada</span>
+</div>
+<span style="font-size: 12px; color: #4B5068">Ejemplo ilustrativo.</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ f3 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 48px); align-items: center; min-height: 400px">
+<div class="in" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 class="g" style="margin: 0; font-size: clamp(30px, 4.2vw, 52px); line-height: 1; letter-spacing: -0.035em; font-weight: 700">Te eligen y se abre el chat</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4B5068">Cuando el cliente elige tu oferta, se abre el chat y se comparten los datos de contacto. Conversas con quien ya te eligió.</p>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<span class="pp" style="align-self: center; background: #00BFA5; color: #101322; border: 2px solid #101322; border-radius: 999px; padding: 10px 18px; font-weight: 700; animation-delay: .2s">Eligieron tu oferta</span>
+<p class="in" style="margin: 0; align-self: flex-start; max-width: 85%; background: #FFFFFF; border: 2px solid #101322; border-radius: 18px 18px 18px 4px; padding: 12px 16px; line-height: 1.45; animation-delay: 1s">Hola, elegí tu oferta por el lote completo.</p>
+<p class="in" style="margin: 0; align-self: flex-end; max-width: 85%; background: #101322; color: #FFFFFF; border-radius: 18px 18px 4px 18px; padding: 12px 16px; line-height: 1.45; animation-delay: 2.1s">¡Gracias por elegirnos! Confirmemos los datos y coordinamos el cierre.</p>
+<div class="in" aria-hidden="true" style="align-self: flex-start; display: flex; gap: 6px; background: #FFFFFF; border: 2px solid #101322; border-radius: 18px; padding: 14px 16px; animation-delay: 3.1s"><span class="tp" style="width: 8px; height: 8px; border-radius: 50%; background: #101322"></span><span class="tp" style="width: 8px; height: 8px; border-radius: 50%; background: #101322; animation-delay: .2s"></span><span class="tp" style="width: 8px; height: 8px; border-radius: 50%; background: #101322; animation-delay: .4s"></span></div>
+<span style="font-size: 12px; color: #4B5068">Conversación de ejemplo.</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ e4 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 48px); align-items: center; min-height: 400px">
+<div class="in" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 class="g" style="margin: 0; font-size: clamp(30px, 4.2vw, 52px); line-height: 1; letter-spacing: -0.035em; font-weight: 700">Llegan a acuerdo</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4B5068">{{ t.cierre }}</p>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; justify-content: center">
+<div class="in" style="position: relative; width: min(100%, 340px); box-sizing: border-box; background: #FFFFFF; border: 2px solid #101322; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; transform: rotate(-2deg)">
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #00695C">ACUERDO</span>
+<div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #C9CEDD; padding-top: 10px"><span>{{ t.parte1 }}</span><svg class="pp" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="animation-delay: .4s"><circle cx="12" cy="12" r="12" fill="#00BFA5"/><path d="M7 12.500l3.500 3.500 6.500-7.500" fill="none" stroke="#101322" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #C9CEDD; padding-top: 10px"><span>{{ t.parte2 }}</span><svg class="pp" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="animation-delay: .9s"><circle cx="12" cy="12" r="12" fill="#00BFA5"/><path d="M7 12.500l3.500 3.500 6.500-7.500" fill="none" stroke="#101322" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<svg aria-hidden="true" viewBox="0 0 100 44" style="width: 62%; height: auto; margin-top: 6px"><path class="dw" d="M4 32 C 14 4, 24 4, 20 26 S 34 42, 40 14 S 52 6, 56 28 S 72 36, 96 16" fill="none" stroke="#101322" stroke-width="2.6" stroke-linecap="round" style="animation-delay: 1.1s"/></svg>
+<span style="height: 1px; background: #101322"></span>
+<div style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600">{{ t.estrellas }}
+<svg class="pp" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#FF5A36" style="animation-delay: 2.7s"><path d="M12 2l3 6.600 7 .800-5.200 4.800 1.500 7L12 17.600l-6.300 3.600 1.500-7L2 9.400l7-.800z"/></svg>
+<svg class="pp" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#FF5A36" style="animation-delay: 2.85s"><path d="M12 2l3 6.600 7 .800-5.200 4.800 1.500 7L12 17.600l-6.300 3.600 1.500-7L2 9.400l7-.800z"/></svg>
+<svg class="pp" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#FF5A36" style="animation-delay: 3.0s"><path d="M12 2l3 6.600 7 .800-5.200 4.800 1.500 7L12 17.600l-6.300 3.600 1.500-7L2 9.400l7-.800z"/></svg>
+<svg class="pp" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#FF5A36" style="animation-delay: 3.15s"><path d="M12 2l3 6.600 7 .800-5.200 4.800 1.500 7L12 17.600l-6.300 3.600 1.500-7L2 9.400l7-.800z"/></svg>
+<svg class="pp" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#FF5A36" style="animation-delay: 3.3s"><path d="M12 2l3 6.600 7 .800-5.200 4.800 1.500 7L12 17.600l-6.300 3.600 1.500-7L2 9.400l7-.800z"/></svg>
+</div>
+<span class="stp g" aria-hidden="true" style="position: absolute; right: 14px; top: 14px; width: 84px; height: 84px; border-radius: 50%; border: 4px solid #FF5A36; color: #C2330F; display: grid; place-items: center; font-weight: 700; letter-spacing: 0.08em; animation-delay: 2.2s">LISTO</span>
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<sc-if value="{{ corriendo }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ pausar }}" style="min-height: 46px; padding: 10px 20px; border-radius: 999px; border: 2px solid #101322; background: #FFFFFF; color: #101322; font-weight: 700">Pausar</button></sc-if>
+<sc-if value="{{ enPausa }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ seguir }}" style="min-height: 46px; padding: 10px 20px; border-radius: 999px; border: 2px solid #101322; background: #00BFA5; color: #101322; font-weight: 700">Reproducir</button></sc-if>
+<span style="font-size: 14px; color: #4B5068">Avanza solo. Toca un paso para detenerlo ahí.</span>
+</div>
+</section>
+
+<section id="incluye" style="background: #101322; color: #FFFFFF">
+<div style="max-width: 1160px; margin: 0 auto; padding: clamp(56px, 9vw, 110px) 24px; display: flex; flex-direction: column; gap: 32px">
+<h2 class="g rv" style="margin: 0; font-size: clamp(36px, 5.4vw, 72px); line-height: 0.98; letter-spacing: -0.04em; font-weight: 700">Qué incluye <span style="color: #00BFA5">el servicio.</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<sc-for list="{{ incluye }}" as="c" hint-placeholder-count="6">
+<div class="ck" style="flex: 1 1 300px; min-width: 0; background: #1A1F38; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 8px"><strong class="g" style="font-size: 22px">{{ c.t }}</strong><span style="color: #C3C8DC; line-height: 1.6; font-size: 15px">{{ c.d }}</span></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<div aria-hidden="true" class="g" style="background: #00BFA5; overflow: hidden; padding: 18px 0; font-weight: 700; font-size: clamp(22px, 4vw, 44px); letter-spacing: -0.02em; white-space: nowrap">
+<div class="mq"><span style="padding-right: 0.6em">{{ t.cinta }}</span><span style="padding-right: 0.6em">{{ t.cinta }}</span></div>
+</div>
+<p style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{ t.cintaTexto }}</p>
+
+<section id="preguntas" style="max-width: 800px; margin: 0 auto; padding: clamp(56px, 9vw, 110px) 24px; display: flex; flex-direction: column">
+<h2 class="g" style="margin: 0 0 20px; font-size: clamp(30px, 4vw, 48px); letter-spacing: -0.035em; font-weight: 700">Preguntas sobre el servicio</h2>
+<div style="display: flex; flex-direction: column; border-bottom: 2px solid #101322">
+<sc-for list="{{ faq }}" as="f" hint-placeholder-count="4">
+<details style="border-top: 2px solid #101322; padding: 20px 0"><summary style="font-weight: 700; font-size: 18px">{{ f.q }}</summary><p style="margin: 12px 0 0; color: #4B5068; line-height: 1.6">{{ f.a }}</p></details>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 1160px; margin: 0 auto; padding: 0 24px clamp(56px, 9vw, 110px); display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
+<h2 class="g rv" style="margin: 0; font-size: clamp(40px, 7vw, 100px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 700"><span class="up">{{ t.fin1 }}</span> <span class="mk" style="padding: 0 0.1em">{{ t.fin2 }}</span></h2>
+<a href="WowHome.dc.html" onClick="{{ irRegistro }}" style="display: inline-flex; align-items: center; gap: 14px; background: #101322; color: #FFFFFF; padding: 12px 12px 12px 28px; border-radius: 999px; font-weight: 700; font-size: 18px; text-decoration: none; min-height: 52px">{{ t.boton }}<span class="ar" aria-hidden="true" style="width: 38px; height: 38px; border: 1px solid rgba(255,255,255,0.4); border-radius: 50%">→</span></a>
+<p style="margin: 0; color: #4B5068">{{ t.otro1 }} <a href="#arriba" onClick="{{ otroLado }}">{{ t.otro2 }}</a>.</p>
+</section>
+
+<section id="contacto" style="background: #F3F5F9; border-top: 2px solid #101322">
+<div style="max-width: 1160px; margin: 0 auto; padding: clamp(56px, 9vw, 110px) 24px; display: flex; flex-wrap: wrap; gap: clamp(28px, 5vw, 56px); align-items: flex-start">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #00695C">Soporte</p>
+<h2 class="g rv" style="margin: 0; font-size: clamp(44px, 7vw, 96px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 700"><span class="mk" style="padding: 0 0.1em">Contáctanos.</span></h2>
+<p style="margin: 0; max-width: 460px; font-size: 18px; line-height: 1.6; color: #4B5068">¿Tienes una consulta, un reclamo o una sugerencia? Escríbenos por el formulario o, muy pronto, por WhatsApp.</p>
+<div style="border: 2px dashed #101322; border-radius: 24px; padding: 22px; background: #FFFFFF; display: flex; gap: 16px; align-items: center">
+<svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" style="flex: 0 0 auto"><circle cx="22" cy="22" r="22" fill="#00BFA5"/><path d="M12 31 L14 25 A10 10 0 1 1 18 29 Z" fill="none" stroke="#101322" stroke-width="2.4" stroke-linejoin="round"/></svg>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><strong class="g" style="font-size: 22px">WhatsApp</strong><span style="background: #FF5A36; color: #101322; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px">Próximamente</span></div>
+</div>
+</div>
+<p style="margin: 0; font-size: 15px; color: #4B5068">También puedes escribir a <a href="mailto:contacto@flowis.cl">contacto@flowis.cl</a>.</p>
+</div>
+<form style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 2px solid #101322; border-radius: 28px; padding: clamp(22px, 5vw, 36px); display: flex; flex-direction: column; gap: 16px; box-shadow: 10px 10px 0 #101322">
+<strong class="g" style="font-size: 24px; letter-spacing: -0.02em">Escríbenos</strong>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<label style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Nombre
+<input name="nombre" autocomplete="name" style="padding: 13px 14px; border-radius: 12px; border: 2px solid #101322; background: #FFFFFF; color: #101322; width: 100%; box-sizing: border-box"></label>
+<label style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">RUT
+<input name="rut" placeholder="12.345.678-9" style="padding: 13px 14px; border-radius: 12px; border: 2px solid #101322; background: #FFFFFF; color: #101322; width: 100%; box-sizing: border-box"></label>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<label style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Correo
+<input name="correo" type="email" autocomplete="email" style="padding: 13px 14px; border-radius: 12px; border: 2px solid #101322; background: #FFFFFF; color: #101322; width: 100%; box-sizing: border-box"></label>
+<label style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Teléfono
+<input name="telefono" type="tel" autocomplete="tel" placeholder="+56 9 1234 5678" style="padding: 13px 14px; border-radius: 12px; border: 2px solid #101322; background: #FFFFFF; color: #101322; width: 100%; box-sizing: border-box"></label>
+</div>
+<fieldset style="border: 0; margin: 0; padding: 0; min-width: 0">
+<legend style="padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 600">Tipo de consulta</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<label class="tq"><input type="radio" name="tipo" value="consulta"><span>Consulta</span></label>
+<label class="tq"><input type="radio" name="tipo" value="reclamo"><span>Reclamo</span></label>
+<label class="tq"><input type="radio" name="tipo" value="sugerencia"><span>Sugerencia</span></label>
+</div>
+</fieldset>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Mensaje
+<textarea name="mensaje" rows="4" style="padding: 13px 14px; border-radius: 12px; border: 2px solid #101322; background: #FFFFFF; color: #101322; width: 100%; box-sizing: border-box; resize: vertical"></textarea></label>
+<button type="button" style="background: #101322; color: #FFFFFF; border: 0; padding: 16px; border-radius: 14px; font-weight: 700; min-height: 48px">Enviar</button>
+<span style="font-size: 12px; color: #4B5068">Usamos estos datos para responder tu mensaje. <a href="#privacidad">Privacidad</a>.</span>
+</form>
+</div>
+</section>
+
+<footer style="background: #101322; color: #C3C8DC">
+<div style="max-width: 1160px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 13px">
+<span>Flowis es una plataforma de SEIS SpA · Santiago, Chile</span>
+<span style="display: flex; flex-wrap: wrap; gap: 12px 20px"><a href="WowHome.dc.html" style="color: #7CF5E0">Inicio</a><a href="#escenas" style="color: #7CF5E0">Factoring</a><a href="#contacto" style="color: #7CF5E0">Contáctanos</a><a href="#privacidad" style="color: #7CF5E0">Privacidad</a></span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":4630}}'>
+class Component extends DCLogic {
+state = { paso: 0, auto: true, lado: 'cliente' };
+componentDidMount() {
+this.reloj = setInterval(() => {
+if (this.state.auto) this.setState({ paso: (this.state.paso + 1) % 5 });
+}, 5000);
+this.alCambiar = (e) => {
+const nuevo = e.detail;
+if ((nuevo === 'cliente' || nuevo === 'financia') && nuevo !== this.state.lado) {
+this.setState({ lado: nuevo, paso: 0, auto: true });
+}
+};
+window.addEventListener('flowis-lado', this.alCambiar);
+let lado = window.__flowisLado;
+try { lado = lado || window.sessionStorage.getItem('flowis-lado'); } catch (err) {}
+if (lado === 'financia') this.setState({ lado: 'financia' });
+}
+componentWillUnmount() {
+clearInterval(this.reloj);
+window.removeEventListener('flowis-lado', this.alCambiar);
+}
+renderVals() {
+const paso = this.state.paso;
+const auto = this.state.auto;
+const fin = this.state.lado === 'financia';
+const cambiar = (lado) => () => {
+window.__flowisLado = lado;
+try { window.sessionStorage.setItem('flowis-lado', lado); } catch (err) {}
+this.setState({ lado: lado, paso: 0, auto: true });
+window.dispatchEvent(new CustomEvent('flowis-lado', { detail: lado }));
+};
+const irRegistro = () => {
+const ahora = Date.now();
+window.__flowisDestino = ahora;
+try { window.sessionStorage.setItem('flowis-destino', String(ahora)); } catch (err) {}
+window.dispatchEvent(new CustomEvent('flowis-destino'));
+};
+const cliente = {
+guia: '¿Financias facturas? Cambia de lado y mira el servicio como ejecutivo comercial.',
+h1a: 'Factoring',
+h1b: 'sin vueltas.',
+sub: 'De la factura al acuerdo en cinco escenas. Míralo andar o toca cada paso.',
+cierre: 'Cierran directamente entre tu empresa y la financiera. Flowis no recibe ni transfiere dinero. Después, se valoran mutuamente.',
+parte1: 'Tu empresa',
+parte2: 'Financiera que elegiste',
+estrellas: 'Valora la atención',
+cinta: 'Flowis no es una financiera · No recibe ni transfiere tu dinero · Tú eliges con quién avanzar ·',
+cintaTexto: 'Flowis no es una financiera, no recibe ni transfiere tu dinero, y tú eliges con quién avanzar.',
+fin1: 'Tu próxima factura,',
+fin2: 'con varias ofertas.',
+boton: 'Preregistrar mi empresa',
+otro1: '¿Financias facturas?',
+otro2: 'Mira el servicio desde tu lado',
+};
+const financia = {
+guia: 'Así funciona Flowis para ejecutivos comerciales, brokers y financieras.',
+h1a: 'Clientes',
+h1b: 'que te eligen.',
+sub: 'Del lote publicado al acuerdo en cinco escenas. Míralo andar o toca cada paso.',
+cierre: 'Cierran directamente entre tu financiera y la empresa. Flowis no recibe ni transfiere dinero. Después, se valoran mutuamente.',
+parte1: 'Tu financiera',
+parte2: 'Empresa que te eligió',
+estrellas: 'Así valoraron tu atención',
+cinta: 'Flowis no es una financiera · No recibe ni transfiere dinero · El cierre es entre ustedes ·',
+cintaTexto: 'Flowis no es una financiera, no recibe ni transfiere dinero, y el cierre es entre tu financiera y la empresa.',
+fin1: 'Tu próximo cliente,',
+fin2: 'publica aquí.',
+boton: 'Quiero ofertar primero',
+otro1: '¿Tienes facturas?',
+otro2: 'Mira el servicio como empresa',
+};
+const incluyeCliente = [
+{ t: 'Publicación por lotes', d: 'Sube varias facturas de una vez y gestiónalas como un solo lote.' },
+{ t: 'Comparador de ofertas', d: 'Líquido y cobertura lado a lado. Puedes combinar dos ofertas para cubrir el lote.' },
+{ t: 'Pedir mejora', d: 'Marca tus favoritas y pídeles que mejoren antes de elegir.' },
+{ t: 'Chat con el ejecutivo comercial', d: 'Conversa dentro de Flowis con la financiera que elegiste.' },
+{ t: 'Valoración mutua', d: 'Valoras la atención recibida y puedes filtrar ofertas por valoración.' },
+{ t: 'Privacidad', d: 'Tus facturas las ven solo quienes financian. No son públicas.' },
+];
+const incluyeFinancia = [
+{ t: 'Lotes en un solo lugar', d: 'Los lotes que publican las empresas, con sus facturas y montos.' },
+{ t: 'Una oferta por varias facturas', d: 'Eliges las facturas que puedes financiar y las cotizas juntas.' },
+{ t: 'Mesa de ofertas', d: 'Sigue tus ofertas en lista o en tablero, como prefieras.' },
+{ t: 'Chat con el cliente', d: 'Conversa dentro de Flowis con la empresa que eligió tu oferta.' },
+{ t: 'Tu reputación', d: 'Cada cliente valora tu atención, y puede filtrar las ofertas por valoración.' },
+{ t: 'Con o sin financiera', d: 'Regístrate por tu cuenta como broker o súmate al equipo de tu financiera.' },
+];
+const faqCliente = [
+{ q: '¿Qué facturas puedo publicar?', a: 'Facturas emitidas a crédito. No se pueden financiar facturas al contado. Deben ser de tu propia empresa: revisamos que el emisor coincida antes de publicarlas.' },
+{ q: '¿Una financiera puede tomar solo parte del lote?', a: 'Sí. Cada oferta indica qué facturas cubre, y puedes combinar dos ofertas que juntas cubran el lote.' },
+{ q: '¿El acuerdo se firma en Flowis?', a: 'El acuerdo lo cierras directamente con la financiera que elegiste. Flowis los conecta y deja la conversación en un solo lugar.' },
+{ q: '¿Cuánto cuesta?', a: 'Lo contaremos primero a quienes se preregistren, junto con las condiciones de lanzamiento.' },
+];
+const faqFinancia = [
+{ q: '¿Quién puede ofertar?', a: 'Ejecutivos comerciales de financieras y brokers independientes. Flowis valida a las financieras y a los brokers.' },
+{ q: '¿Puedo ofertar solo por parte de un lote?', a: 'Sí. Eliges qué facturas del lote financiar y envías una sola oferta por ellas.' },
+{ q: '¿Cuándo puedo hablar con el cliente?', a: 'Cuando elige tu oferta. Ahí se abre el chat y se comparten los datos de contacto.' },
+{ q: '¿Cuánto cuesta?', a: 'Lo contaremos primero a quienes se preregistren, junto con las condiciones de lanzamiento.' },
+];
+const nombres = fin
+? ['Encuentras', 'Evalúas', 'Ofertas', 'Te eligen', 'Acuerdan']
+: ['Publicas', 'Recibes ofertas', 'Eliges', 'Conversas', 'Acuerdan'];
+return {
+esCliente: !fin,
+esFinancia: fin,
+verCliente: cambiar('cliente'),
+verFinancia: cambiar('financia'),
+otroLado: cambiar(fin ? 'cliente' : 'financia'),
+irRegistro: irRegistro,
+t: fin ? financia : cliente,
+incluye: fin ? incluyeFinancia : incluyeCliente,
+faq: fin ? faqFinancia : faqCliente,
+pasos: nombres.map((t, i) => ({
+n: '0' + (i + 1),
+t: t,
+activo: i === paso,
+inactivo: i !== paso,
+barra: i === paso && auto,
+fija: i === paso && !auto,
+ir: () => this.setState({ paso: i, auto: false }),
+})),
+c0: !fin && paso === 0,
+c1: !fin && paso === 1,
+c2: !fin && paso === 2,
+c3: !fin && paso === 3,
+f0: fin && paso === 0,
+f1: fin && paso === 1,
+f2: fin && paso === 2,
+f3: fin && paso === 3,
+e4: paso === 4,
+corriendo: auto,
+enPausa: !auto,
+pausar: () => this.setState({ auto: false }),
+seguir: () => this.setState({ auto: true }),
+};
+}
+}
+</script>
+</body>
+</html>

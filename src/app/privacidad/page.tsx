@@ -4,22 +4,21 @@ import { MARCA } from "@/config/marca";
 import { CONSENTIMIENTO_VERSION } from "@/lib/preregistro";
 
 /*
- * BORRADOR PARA REVISIÓN LEGAL (2026-11-28): aviso de tratamiento de datos del preregistro.
+ * BORRADOR PARA REVISIÓN LEGAL (2026-11-28; 2026-12-08 se agrega el formulario de contacto): aviso de tratamiento
+ * de datos del preregistro y de "Contáctanos".
  * Antes de publicar en www.flowis.cl, el owner debe revisarlo con asesoría legal (Ley 19.628 y su reforma).
  * Si el texto cambia, sube CONSENTIMIENTO_VERSION en src/lib/preregistro.ts: cada preregistro guarda la versión aceptada.
  */
 
 export const metadata: Metadata = {
-  title: `Privacidad del preregistro — ${MARCA.nombre}`,
-  description: `Cómo ${MARCA.razonSocial} trata los datos que dejas en el preregistro de ${MARCA.nombre}.`,
+  title: `Privacidad — ${MARCA.nombre}`,
+  description: `Cómo ${MARCA.razonSocial} trata los datos que dejas en el preregistro y en el formulario de contacto de ${MARCA.nombre}.`,
 };
 
 const Bloque = ({ titulo, children }: { titulo: string; children: React.ReactNode }) => (
   <section className="flex flex-col gap-3">
-    <h2 className="text-white" style={{ fontWeight: 700, fontSize: "1.2rem" }}>
-      {titulo}
-    </h2>
-    <div className="flex flex-col gap-3" style={{ color: "var(--ink-muted)", lineHeight: 1.75 }}>
+    <h2 className="font-grotesk text-xl font-bold text-tinta">{titulo}</h2>
+    <div className="flex flex-col gap-3 leading-[1.75] text-gris">
       {children}
     </div>
   </section>
@@ -27,16 +26,16 @@ const Bloque = ({ titulo, children }: { titulo: string; children: React.ReactNod
 
 export default function Privacidad() {
   return (
-    <main className="mesh-bg min-h-screen w-full px-6 py-20">
+    <main className="min-h-screen w-full bg-white px-6 py-20 text-tinta">
       <article className="max-w-2xl mx-auto flex flex-col gap-10">
         <header className="flex flex-col gap-4">
-          <Link href="/" className="text-sm" style={{ color: "var(--teal)" }}>
+          <Link href="/" className="text-sm font-semibold text-verde-texto underline">
             ← Volver a {MARCA.nombre}
           </Link>
-          <h1 className="text-white" style={{ fontWeight: 800, fontSize: "clamp(2rem, 5vw, 2.75rem)", letterSpacing: "-0.03em" }}>
-            Cómo tratamos tus datos del preregistro
+          <h1 className="font-grotesk text-[clamp(2rem,5vw,2.75rem)] font-bold leading-[1.05] tracking-[-0.03em]">
+            Cómo tratamos tus <span className="e-mk">datos</span>
           </h1>
-          <p className="text-xs" style={{ color: "rgba(255,255,255,0.45)" }}>
+          <p className="text-xs text-gris">
             Versión {CONSENTIMIENTO_VERSION}
           </p>
         </header>
@@ -50,7 +49,7 @@ export default function Privacidad() {
 
         <Bloque titulo="Qué datos guardamos">
           <p>
-            Tu nombre, correo, perfil (empresa, ejecutiva de financiera, broker o financiera) y, si los entregas, tu
+            Tu nombre, correo, perfil (empresa, ejecutivo comercial de una financiera, broker o financiera) y, si los entregas, tu
             teléfono, el nombre y RUT de tu organización, tu región y un rango aproximado de volumen mensual. También
             guardamos la fecha en que aceptaste este aviso y, si llegaste desde una campaña, su origen.
           </p>
@@ -75,10 +74,18 @@ export default function Privacidad() {
           </p>
         </Bloque>
 
+        <Bloque titulo="Si nos escribes por Contáctanos">
+          <p>
+            Guardamos tu nombre, correo, el tipo de mensaje (consulta, reclamo o sugerencia) y lo que nos escribes; y,
+            si los entregas, tu RUT y tu teléfono. Los usamos solo para responderte y dar seguimiento a tu mensaje, y
+            los conservamos el tiempo necesario para eso.
+          </p>
+        </Bloque>
+
         <Bloque titulo="Tus derechos">
           <p>
             Puedes pedir acceder a tus datos, corregirlos, eliminarlos o dejar de recibir comunicaciones escribiendo a{" "}
-            <a href={`mailto:${MARCA.correoContacto}`} className="underline" style={{ color: "var(--teal)" }}>
+            <a href={`mailto:${MARCA.correoContacto}`} className="font-semibold text-verde-texto underline">
               {MARCA.correoContacto}
             </a>
             .
