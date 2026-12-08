@@ -317,8 +317,7 @@ export default function Escenas() {
                 activo ? "bg-tinta text-white" : "bg-white text-tinta"
               }`}
             >
-              <span className={`mr-2 ${activo ? "text-[#7CF5E0]" : "text-verde-texto"}`}>0{i + 1}</span>
-              {nombre}
+              <span className={`mr-1 ${activo ? "text-[#7CF5E0]" : "text-verde-texto"}`}>0{i + 1}</span> {nombre}
               {activo &&
                 (corriendo ? (
                   <span aria-hidden className="e-pg" />
