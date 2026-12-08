@@ -17,8 +17,8 @@ const grotesk = localFont({
   display: "swap",
 });
 
-const titulo = `${MARCA.nombre} — Tus facturas, varias ofertas`;
-const descripcion = `${MARCA.nombre} conecta a empresas que facturan con financieras y ejecutivas de factoring. Publica tus facturas, recibe ofertas y elige con quién conversar. Preregistro abierto.`;
+const titulo = `${MARCA.nombre} — No todo es la tasa`;
+const descripcion = `${MARCA.nombre} conecta a empresas que facturan con muchas financieras. Publica tus facturas, recibe varias ofertas y elige con quién conversar; si financias facturas, encuentra clientes que te eligen. Preregistro abierto.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(MARCA.url),

@@ -16,7 +16,6 @@ const descripcion = `Publicas tus facturas, varias financieras te hacen ofertas,
 export const metadata: Metadata = {
   title: titulo,
   description: descripcion,
-  alternates: { canonical: "/factoring" },
   openGraph: { title: titulo, description: descripcion, url: "/factoring" },
 };
 

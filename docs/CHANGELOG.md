@@ -2,6 +2,20 @@
 
 Un bloque por fecha, lo más nuevo arriba. Cada entrada: qué se hizo, por qué, impacto o notas de despliegue y commits.
 
+## 2026-12-08
+
+### feat(home, factoring): home y página de servicio de la propuesta E, con un lado para cada público (tema `landing-home-e`)
+
+- **Qué:** (módulo `frontend`) Home nuevo (`/`): titular de borde a borde "No todo es la tasa", tres documentos en 3D (facturas, oferta, acuerdo) que siguen al cursor, cintas, manifiesto, chat de ejemplo, puertas de entrada, preregistro y "Contáctanos". Página de servicio nueva (`/factoring`): el factoring contado en cinco escenas que avanzan solas (se pueden pausar o recorrer a mano), "Qué incluye", preguntas y cierre. Las dos páginas tienen **dos lados**, "Tengo facturas" y "Financio facturas": el selector cambia textos, tarjetas, escenas y preguntas, y el lado viaja en la dirección (`?lado=financia`), se conserva al pasar de una página a otra y sirve como enlace directo para campañas a ejecutivos comerciales. Encabezado con menú para móvil y pie con enlaces. Los textos de cada lado viven en `src/contenido/` y el ejemplo numérico (lote de $18.400.000, oferta de 99 %) en `src/contenido/ejemplo.ts`.
+- **Preregistro:** sin cambios por dentro (validación, envío a ms-core y anclas `#preregistro-<perfil>`). Cambia de aspecto y parte con el perfil del lado elegido.
+- **Contáctanos:** sección nueva en ambas páginas. El formulario (nombre, RUT y teléfono opcionales, correo, tipo: consulta, reclamo o sugerencia, y mensaje de 10 a 2000 caracteres) envía con el Server Action `contactar` a ms-core `POST /internal/contacto` con `x-landing-token`, campo trampa y límite de intentos propio. **Ese endpoint todavía no existe en ms-core**: el formulario solo se muestra con `CONTACTO_ACTIVO=true`; apagado (por defecto), la sección muestra el correo de contacto y "WhatsApp: Próximamente". Contrato esperado: cuerpo `{ nombre, rut|null, correo, telefono|null, tipo: "CONSULTA"|"RECLAMO"|"SUGERENCIA", mensaje, origen: { lado }|null }`; `202` si se recibió; `400` con `campos` o `errors[].field` como el preregistro.
+- **Tipografías y estilos:** Inter y Space Grotesk se sirven desde el repo (`src/app/fonts/`, licencia OFL) con `next/font/local`; la compilación ya no descarga nada de Google. Se retiran Plus Jakarta Sans y el estilo oscuro del home anterior. Las animaciones llevan prefijo `e-` en `globals.css` y se apagan con "reducir movimiento" (ahí las escenas tampoco avanzan solas).
+- **Privacidad:** `/privacidad` pasa al estilo nuevo y suma un bloque sobre los datos de "Contáctanos". Sigue siendo **borrador para revisión legal**; no se subió `CONSENTIMIENTO_VERSION` porque el texto del consentimiento del preregistro no cambió y nadie se ha registrado aún (decisión a confirmar en esa revisión).
+- **Por qué:** el home anterior se sentía genérico y no le mostraba a un ejecutivo comercial que también puede registrarse. Diseño aprobado por el owner el 2026-12-08 (`claude/landing-home-e.md` en el proyecto SEIS; plan en `docs/superpowers/plans/2026-12-08-home-e.md`, con las maquetas de referencia).
+- **Impacto / despliegue:** variable nueva y opcional `CONTACTO_ACTIVO` (dejar en `false` hasta que ms-core reciba los mensajes). `/` y `/factoring` se renderizan por solicitud (leen `?lado=`). `/factoring` usa la misma ruta por host de `www.flowis.cl` que `/privacidad`. Sin cambios en `MS_CORE_URL` ni `LANDING_SERVICE_TOKEN`.
+- **Pruebas:** se agrega Vitest (`npm test`): lectura y traspaso del lado, paridad de textos entre lados y reglas de texto del producto, validación de contacto, reproductor de escenas y presencia de las tipografías. `tsc`, `eslint`, `npm test` y `next build` en verde. Revisión en navegador en la entrada de verificación de este mismo día.
+- **Commits:** ver `git log` de `feature/home-e`.
+
 ## 2026-11-28
 
 ### fix(preregistro, home): correcciones de la revisión y el QA (tema `landing-preregistro`)
