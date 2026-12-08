@@ -25,9 +25,15 @@ const estiloCampo = (conError: boolean): React.CSSProperties => ({
   color: "#fff",
 });
 
-export default function PreregistroForm() {
+export default function PreregistroForm({ perfilInicial = "EMPRESA" }: { perfilInicial?: Perfil }) {
   const [estado, enviar, enviando] = useActionState(preregistrar, INICIAL);
-  const [perfil, setPerfil] = useState<Perfil>("EMPRESA");
+  const [perfil, setPerfil] = useState<Perfil>(perfilInicial);
+  // Si la página cambia de lado, el perfil sigue al nuevo punto de partida (ajuste de estado durante el render).
+  const [partida, setPartida] = useState<Perfil>(perfilInicial);
+  if (partida !== perfilInicial) {
+    setPartida(perfilInicial);
+    setPerfil(perfilInicial);
+  }
   const [valores, setValores] = useState<Valores>(VACIO);
   const [acepta, setAcepta] = useState(false);
   const formulario = useRef<HTMLFormElement>(null);
@@ -82,8 +88,7 @@ export default function PreregistroForm() {
     return (
       <div
         role="status"
-        className="rounded-3xl p-10 text-center"
-        style={{ background: "rgba(0,191,165,0.08)", border: "1px solid rgba(0,191,165,0.25)" }}
+        className="rounded-[28px] bg-tinta p-10 text-center shadow-[10px_10px_0_var(--verde)]"
       >
         <div className="text-4xl mb-4 inline-block" style={{ color: "var(--teal)" }} aria-hidden>
           ◉
@@ -177,7 +182,7 @@ export default function PreregistroForm() {
       }}
       ref={formulario}
       noValidate
-      className="glass relative rounded-3xl p-6 sm:p-10 flex flex-col gap-6">
+      className="relative flex flex-col gap-6 rounded-[28px] bg-tinta p-6 text-white shadow-[10px_10px_0_var(--verde)] sm:p-9">
       <fieldset className="flex flex-col gap-3">
         <legend className="text-sm font-semibold text-white/80 mb-3 text-left">¿Qué te describe mejor?</legend>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -261,7 +266,7 @@ export default function PreregistroForm() {
       <button
         type="submit"
         disabled={enviando}
-        className="btn-teal px-8 py-4 rounded-full text-sm font-bold tracking-wide disabled:opacity-60"
+        className="min-h-12 cursor-pointer rounded-[14px] bg-verde p-4 font-bold text-[#06281F] disabled:opacity-60"
       >
         {enviando ? "Enviando…" : "Quiero preregistrarme"}
       </button>

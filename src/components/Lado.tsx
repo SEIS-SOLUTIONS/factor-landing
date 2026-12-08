@@ -67,7 +67,7 @@ export function SelectorLado({ fondo = "rgba(255,255,255,0.35)" }: { fondo?: str
               e.preventDefault();
               cambiar(o.lado);
             }}
-            className="inline-flex min-h-11 items-center rounded-full px-5 text-[15px] font-bold no-underline outline-offset-2 focus-visible:outline-2 focus-visible:outline-tinta"
+            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-3.5 text-sm font-bold no-underline sm:px-5 sm:text-[15px] outline-offset-2 focus-visible:outline-2 focus-visible:outline-tinta"
             style={{ background: activo ? "var(--tinta)" : "transparent", color: activo ? "#fff" : "var(--tinta)" }}
           >
             {o.texto}

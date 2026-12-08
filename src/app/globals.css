@@ -220,7 +220,7 @@
 @keyframes e-sg   { 0%, 8% { stroke-dashoffset: 220; } 40%, 88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 220; } }
 @keyframes e-st   { 0%, 40% { opacity: 0; transform: scale(2.4) rotate(-40deg); } 48%, 88% { opacity: 1; transform: scale(1) rotate(-14deg); } 100% { opacity: 0; transform: scale(1) rotate(-14deg); } }
 @keyframes e-bb   { 0%, 5% { opacity: 0; transform: translateY(14px) scale(.9); } 12%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-@keyframes e-rv   { from { opacity: 0; transform: translateY(70px); } }
+@keyframes e-rv   { from { opacity: 0; transform: translateY(48px); } }
 @keyframes e-sl   { from { opacity: 0; transform: translateX(70px); } }
 @keyframes e-dr   { from { opacity: 0; transform: translateY(-90px) rotate(-12deg); } }
 @keyframes e-pp   { 0% { opacity: 0; transform: scale(0); } 70% { transform: scale(1.25); } 100% { opacity: 1; transform: scale(1); } }
