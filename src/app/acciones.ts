@@ -1,6 +1,8 @@
 "use server";
 
 import { headers } from "next/headers";
+import { MARCA } from "@/config/marca";
+import { type CampoContacto, type EstadoContacto, leerContacto, MENSAJES_CONTACTO } from "@/lib/contacto";
 import { permitirIntento } from "@/lib/limite";
 import {
   Campo,
@@ -103,4 +105,68 @@ export async function preregistrar(
     console.error(`[preregistro] sin respuesta de ms-core: ${(e as Error).name}`);
   }
   return { estado: "error", mensaje: ERROR_GENERAL };
+}
+
+const ERROR_CONTACTO = `No pudimos enviar tu mensaje. Prueba de nuevo en unos minutos o escríbenos a ${MARCA.correoContacto}.`;
+
+/**
+ * Formulario "Contáctanos". Mismo camino que el preregistro: el servidor de la landing reenvía a ms-core
+ * (`POST /internal/contacto`) con su token. Nunca registra los datos de la persona.
+ * El formulario solo se muestra con `CONTACTO_ACTIVO=true`; mientras ms-core no tenga el endpoint, queda apagado.
+ */
+export async function contactar(_previo: EstadoContacto, fd: FormData): Promise<EstadoContacto> {
+  // Campo trampa: si viene lleno, es un bot; se responde como si nada.
+  if (fd.get("sitio_web")) return { estado: "ok" };
+
+  // Con el interruptor apagado no se reenvía nada, aunque alguien arme el envío a mano.
+  if (process.env.CONTACTO_ACTIVO !== "true") return { estado: "error", mensaje: ERROR_CONTACTO };
+
+  // Los errores de forma se resuelven aquí y no cuentan para el límite.
+  const leido = leerContacto(fd);
+  if ("campos" in leido) {
+    return { estado: "error", mensaje: "Revisa los campos marcados.", campos: leido.campos };
+  }
+
+  const h = await headers();
+  const ip = h.get("cf-connecting-ip") ?? "sin-ip";
+  // Cupo aparte del preregistro: escribir a soporte no debe agotar los intentos del registro, ni al revés.
+  if (!permitirIntento(`contacto:${ip}`)) {
+    return {
+      estado: "error",
+      mensaje: "Recibimos varios mensajes seguidos. Espera unos minutos y vuelve a probar.",
+    };
+  }
+
+  const base = process.env.MS_CORE_URL;
+  const token = process.env.LANDING_SERVICE_TOKEN;
+  if (!base || !token) {
+    console.error("[contacto] faltan MS_CORE_URL o LANDING_SERVICE_TOKEN");
+    return { estado: "error", mensaje: ERROR_CONTACTO };
+  }
+
+  try {
+    const res = await fetch(`${base.replace(/\/$/, "")}/internal/contacto`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-landing-token": token },
+      body: JSON.stringify(leido.datos),
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
+    });
+    if (res.status === 202) return { estado: "ok" };
+    if (res.status === 400) {
+      const campos: Partial<Record<CampoContacto, string>> = {};
+      for (const c of camposDe400(await res.json().catch(() => null))) {
+        if (c in MENSAJES_CONTACTO) campos[c as CampoContacto] = MENSAJES_CONTACTO[c as CampoContacto];
+      }
+      if (Object.keys(campos).length === 0) {
+        console.error("[contacto] ms-core rechazó campos que la landing no conoce");
+        return { estado: "error", mensaje: ERROR_CONTACTO };
+      }
+      return { estado: "error", mensaje: "Revisa los campos marcados.", campos };
+    }
+    console.error(`[contacto] ms-core respondió ${res.status}`);
+  } catch (e) {
+    console.error(`[contacto] sin respuesta de ms-core: ${(e as Error).name}`);
+  }
+  return { estado: "error", mensaje: ERROR_CONTACTO };
 }

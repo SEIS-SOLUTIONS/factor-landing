@@ -134,16 +134,17 @@ export type EstadoPreregistro =
   | { estado: "ok" }
   | { estado: "error"; mensaje: string; campos?: Partial<Record<Campo, string>> };
 
-const texto = (fd: FormData, k: string): string | null => {
+/** Valor de texto de un campo, recortado; null si falta o viene vacío. La comparte el formulario de contacto. */
+export const texto = (fd: FormData, k: string): string | null => {
   const v = fd.get(k);
   if (typeof v !== "string") return null;
   const t = v.trim();
   return t === "" ? null : t;
 };
 
-const CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+export const CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 /** Largo total 8 a 20, igual que ms-core y la columna `telefono`. */
-const TELEFONO = /^(?=.{8,20}$)\+?[\d\s()-]+$/;
+export const TELEFONO = /^(?=.{8,20}$)\+?[\d\s()-]+$/;
 
 /**
  * RUT en formato `cuerpo-DV` (lo que guarda ms-core) o null si no es válido. Acepta puntos y un solo guion antes del
