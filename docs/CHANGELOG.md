@@ -2,6 +2,16 @@
 
 Un bloque por fecha, lo más nuevo arriba. Cada entrada: qué se hizo, por qué, impacto o notas de despliegue y commits.
 
+## 2026-12-08
+
+### fix(seguridad): Next.js 16.5.1 y optimizador de imágenes apagado (tema `seguridad-next`)
+
+- **Qué:** (módulo `frontend`) `next` y `eslint-config-next` pasan de 16.2.6 a 16.5.1 (versión fija). `next.config.ts` agrega `images: { unoptimized: true }`: el sitio no usa `next/image`, así que `/_next/image` deja de procesar imágenes (responde 404).
+- **Por qué:** `npm audit` marcaba avisos críticos en Next.js ≤ 16.4.4. Aplican a este sitio la caída del servicio vía Server Actions (el preregistro y el contacto lo son) y la ejecución remota en el optimizador de imágenes con AVIF y SVG, que quedaba expuesto aunque no se usara. El resto (middleware, `next/og`, `use cache`, servidor propio, Windows) no aplica, pero se corrige igual con la actualización.
+- **Impacto / despliegue:** sin variables nuevas. Next 16.5.1 exige Node ≥ 20.9 (el Dockerfile usa `node:20-alpine`). Sin flags experimentales afectados por la actualización.
+- **Pruebas:** `npm audit --omit=dev` sin avisos de `next`. Comprobación antes y después: un PNG en `/_next/image` respondía 200 y ahora 404. `tsc` y `eslint` en verde sobre `main`. La compilación de `main` descarga Plus Jakarta Sans de Google y no se pudo correr sin red; se comprobó aplicando el mismo commit sobre `feature/home-e`: `tsc`, `eslint`, 40 pruebas, `next build` con Node 22 y Node 20.20, y las 47 comprobaciones en navegador, todo en verde.
+- **Commits:** ver `git log` de `fix/next-seguridad`.
+
 ## 2026-11-28
 
 ### fix(preregistro, home): correcciones de la revisión y el QA (tema `landing-preregistro`)
