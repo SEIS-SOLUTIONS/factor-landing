@@ -108,7 +108,7 @@ export default function Hero() {
       <div
         aria-hidden
         className="relative pb-[3vw]"
-        style={{ perspective: "1200px", perspectiveOrigin: "50% 30%", marginTop: "calc(14px - 5vw)" }}
+        style={{ perspective: "1200px", perspectiveOrigin: "50% 30%", marginTop: "calc(22px - 5vw)" }}
       >
         {/* key: al cambiar de lado el abanico se monta de nuevo y las tarjetas vuelven a caer. */}
         <div key={lado} className="e-fan flex justify-center">

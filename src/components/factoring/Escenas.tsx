@@ -333,8 +333,9 @@ export default function Escenas() {
         className="e-cd rounded-[32px] border-2 border-tinta bg-papel p-[clamp(20px,4vw,44px)]"
         style={{ "--e-sombra": "var(--verde)" } as React.CSSProperties}
       >
-        {/* key: cada escena se monta de nuevo para que su animación parta desde el principio. */}
-        <div key={paso} aria-live="polite" className="flex min-h-[400px] flex-wrap items-center gap-[clamp(24px,4vw,48px)]">
+        {/* key: cada escena se monta de nuevo para que su animación parta desde el principio.
+            Solo se anuncia a lectores de pantalla cuando la persona eligió el paso; si avanza sola sería ruido cada 5 s. */}
+        <div key={paso} aria-live={corriendo ? "off" : "polite"} className="flex min-h-[400px] flex-wrap items-center gap-[clamp(24px,4vw,48px)]">
           <div className="e-in flex min-w-0 flex-[1_1_300px] flex-col gap-3.5">
             <h2 className="m-0 font-grotesk text-[clamp(30px,4.2vw,52px)] font-bold leading-none tracking-[-0.035em]">{escena.titulo}</h2>
             <p className="m-0 text-[17px] leading-relaxed text-gris">{escena.texto}</p>
