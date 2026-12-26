@@ -4,7 +4,7 @@
  * Los códigos deben coincidir con `src/preregistro/preregistro.ts` de ms-core.
  */
 
-export const CONSENTIMIENTO_VERSION = "preregistro-2026-11";
+export const CONSENTIMIENTO_VERSION = "preregistro-2026-12";
 
 export type Perfil = "EMPRESA" | "EJECUTIVA_FINANCIERA" | "BROKER" | "FINANCIERA";
 
@@ -134,6 +134,12 @@ export type EstadoPreregistro =
   | { estado: "ok" }
   | { estado: "error"; mensaje: string; campos?: Partial<Record<Campo, string>> };
 
+/** Estado del formulario de baja. `campo`: el error es del correo escrito, no del envío. */
+export type EstadoBaja =
+  | { estado: "inicial" }
+  | { estado: "ok" }
+  | { estado: "error"; mensaje: string; campo?: true };
+
 /** Valor de texto de un campo, recortado; null si falta o viene vacío. La comparte el formulario de contacto. */
 export const texto = (fd: FormData, k: string): string | null => {
   const v = fd.get(k);
@@ -143,6 +149,11 @@ export const texto = (fd: FormData, k: string): string | null => {
 };
 
 export const CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/** Correo en minúsculas, como lo guarda ms-core, o null si falta o no tiene forma de correo. */
+export const leerCorreo = (fd: FormData): string | null => {
+  const correo = texto(fd, "correo")?.toLowerCase() ?? null;
+  return correo && correo.length <= 254 && CORREO.test(correo) ? correo : null;
+};
 /** Largo total 8 a 20, igual que ms-core y la columna `telefono`. */
 export const TELEFONO = /^(?=.{8,20}$)\+?[\d\s()-]+$/;
 
@@ -173,7 +184,7 @@ export function leerPreregistro(
   const perfil = texto(fd, "perfil") as Perfil | null;
   const opcion = PERFILES.find((p) => p.valor === perfil);
   const nombre = texto(fd, "nombre");
-  const correo = texto(fd, "correo")?.toLowerCase() ?? null;
+  const correo = leerCorreo(fd);
   const telefono = texto(fd, "telefono");
   const organizacion = texto(fd, "organizacion");
   const rutEscrito = texto(fd, "rut");
@@ -184,7 +195,7 @@ export function leerPreregistro(
   const campos: Partial<Record<Campo, string>> = {};
   if (!opcion) campos.perfil = MENSAJES.perfil;
   if (!nombre || nombre.length < 2 || nombre.length > 120) campos.nombre = MENSAJES.nombre;
-  if (!correo || correo.length > 254 || !CORREO.test(correo)) campos.correo = MENSAJES.correo;
+  if (!correo) campos.correo = MENSAJES.correo;
   if (telefono && !TELEFONO.test(telefono)) campos.telefono = MENSAJES.telefono;
   if (opcion && !opcion.organizacionOpcional && !organizacion)
     campos.organizacion = MENSAJES.organizacion;

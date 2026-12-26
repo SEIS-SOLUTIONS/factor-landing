@@ -6,7 +6,9 @@ import { type CampoContacto, type EstadoContacto, leerContacto, MENSAJES_CONTACT
 import { permitirIntento } from "@/lib/limite";
 import {
   Campo,
+  type EstadoBaja,
   EstadoPreregistro,
+  leerCorreo,
   leerPreregistro,
   MENSAJES,
 } from "@/lib/preregistro";
@@ -105,6 +107,48 @@ export async function preregistrar(
     console.error(`[preregistro] sin respuesta de ms-core: ${(e as Error).name}`);
   }
   return { estado: "error", mensaje: ERROR_GENERAL };
+}
+
+const ERROR_BAJA = `No pudimos darte de baja. Prueba de nuevo en unos minutos o escríbenos a ${MARCA.correoContacto}.`;
+
+/**
+ * Baja del preregistro. Mismo camino que el alta. Responde igual esté o no el correo en la lista, para no revelar
+ * quién se preregistró.
+ */
+export async function darDeBaja(_previo: EstadoBaja, fd: FormData): Promise<EstadoBaja> {
+  // Campo trampa: si viene lleno, es un bot; se responde como si nada.
+  if (fd.get("sitio_web")) return { estado: "ok" };
+
+  const correo = leerCorreo(fd);
+  if (!correo) return { estado: "error", mensaje: MENSAJES.correo, campo: true };
+
+  const ip = (await headers()).get("cf-connecting-ip") ?? "sin-ip";
+  // Cupo aparte: haberse preregistrado varias veces no debe impedir salir de la lista.
+  if (!permitirIntento(`baja:${ip}`)) {
+    return { estado: "error", mensaje: "Recibimos varios intentos seguidos. Espera unos minutos y vuelve a probar." };
+  }
+
+  const base = process.env.MS_CORE_URL;
+  const token = process.env.LANDING_SERVICE_TOKEN;
+  if (!base || !token) {
+    console.error("[baja] faltan MS_CORE_URL o LANDING_SERVICE_TOKEN");
+    return { estado: "error", mensaje: ERROR_BAJA };
+  }
+
+  try {
+    const res = await fetch(`${base.replace(/\/$/, "")}/internal/preregistro/baja`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-landing-token": token },
+      body: JSON.stringify({ correo }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
+    });
+    if (res.status === 202) return { estado: "ok" };
+    console.error(`[baja] ms-core respondió ${res.status}`);
+  } catch (e) {
+    console.error(`[baja] sin respuesta de ms-core: ${(e as Error).name}`);
+  }
+  return { estado: "error", mensaje: ERROR_BAJA };
 }
 
 const ERROR_CONTACTO = `No pudimos enviar tu mensaje. Prueba de nuevo en unos minutos o escríbenos a ${MARCA.correoContacto}.`;
