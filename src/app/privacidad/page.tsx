@@ -4,7 +4,7 @@ import { MARCA } from "@/config/marca";
 import { CONSENTIMIENTO_VERSION } from "@/lib/preregistro";
 
 /*
- * BORRADOR PARA REVISIÓN LEGAL (2026-11-28; 2026-12-08 se agrega el formulario de contacto): aviso de tratamiento
+ * BORRADOR PARA REVISIÓN LEGAL (2026-11-28; 2026-12-08 se agrega el formulario de contacto; 2026-12-26, la página de baja): aviso de tratamiento
  * de datos del preregistro y de "Contáctanos".
  * Antes de publicar en www.flowis.cl, el owner debe revisarlo con asesoría legal (Ley 19.628 y su reforma).
  * Si el texto cambia, sube CONSENTIMIENTO_VERSION en src/lib/preregistro.ts: cada preregistro guarda la versión aceptada.
@@ -84,7 +84,14 @@ export default function Privacidad() {
 
         <Bloque titulo="Tus derechos">
           <p>
-            Puedes pedir acceder a tus datos, corregirlos, eliminarlos o dejar de recibir comunicaciones escribiendo a{" "}
+            Para dejar de recibir comunicaciones del preregistro, usa la{" "}
+            <Link href="/baja" className="font-semibold text-verde-texto underline">
+              página de baja
+            </Link>
+            .
+          </p>
+          <p>
+            Puedes pedir acceder a tus datos, corregirlos o eliminarlos escribiendo a{" "}
             <a href={`mailto:${MARCA.correoContacto}`} className="font-semibold text-verde-texto underline">
               {MARCA.correoContacto}
             </a>

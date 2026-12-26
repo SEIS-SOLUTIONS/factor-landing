@@ -2,6 +2,16 @@
 
 Un bloque por fecha, lo más nuevo arriba. Cada entrada: qué se hizo, por qué, impacto o notas de despliegue y commits.
 
+## 2026-12-26
+
+### feat(preregistro): página para darse de baja
+
+- **Qué:** (módulo `frontend`) página `/baja`, enlazada desde Privacidad: la persona escribe su correo y deja de estar en la lista. Responde lo mismo esté o no el correo. Usa el campo trampa y un cupo de intentos propio, y llama a ms-core `POST /internal/preregistro/baja`.
+- **Por qué:** no había forma de salir de la lista. Conviene poner el enlace `https://www.flowis.cl/baja` en todo correo que se envíe a la lista.
+- **Privacidad:** cambia «Tus derechos», así que `CONSENTIMIENTO_VERSION` sube a `preregistro-2026-12`. Sigue siendo borrador para revisión legal.
+- **Impacto / despliegue:** sin variables nuevas. Desplegar después de ms-core (misma fecha); antes, la página responde que no se pudo.
+- **Pruebas:** `src/app/acciones.test.ts`.
+
 ## 2026-12-08
 
 ### feat(home, factoring): home y página de servicio de la propuesta E, con un lado para cada público (tema `landing-home-e`)
